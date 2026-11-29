@@ -35,7 +35,13 @@ code { font-family: "Courier New", monospace; background: #2a1f18; padding: .1em
 .map svg { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; }
 .ghost { font: italic 9px Georgia, serif; fill: #6b5a45; }
 .street { font: bold 9px "Courier New", monospace; fill: var(--paper-ink); text-transform: uppercase; }
-.road { fill: none; stroke: var(--paper-ink); stroke-width: 2; stroke-dasharray: 5 4; }
+.roadbed { fill: none; stroke: #cdb98f; stroke-width: 11; stroke-linecap: round; }
+.paving { font: 7px "Courier New", monospace; fill: var(--paper-ink); }
+.ribbon { font: bold 9px "Courier New", monospace; fill: #2f7a2f; opacity: 0; }
+.built .roadbed { stroke: #3b3330; }
+.built .paving { fill: #ffe08a; }
+.built .ribbon { opacity: 1; }
+.built .stamp { opacity: .2; }
 .home { fill: none; stroke: #2f7a2f; stroke-width: 2.5; stroke-dasharray: 2 3; }
 .homelabel { font: bold 8px "Courier New", monospace; fill: #2f7a2f; }
 .fork { fill: var(--paper-ink); }
@@ -51,6 +57,13 @@ code { font-family: "Courier New", monospace; background: #2a1f18; padding: .1em
 .note h3 { margin: 0 0 .4rem; font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: #8a1f1f; }
 .note p { margin: .4rem 0; }
 .note .sig { font-style: italic; text-align: right; }
+.note h4 { margin: 1.1rem 0 .3rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
+.note ul { margin: 0; padding-left: 1.2rem; }
+.note a, .note .btn { color: var(--paper-ink); border-color: var(--paper-ink); }
+.note :focus-visible { outline-color: #2f7a2f; }
+.summon { font-family: Georgia, serif; font-style: italic; }
+.tri { color: var(--muted); font-size: .95rem; margin-top: -.4rem; }
+.whisper { font-family: Georgia, serif; font-style: italic; min-height: 3.2em; margin: .8rem 0 0; }
 
 details summary { cursor: pointer; }
 footer { font-size: .9rem; border-top: 1px solid #2a1f18; }
@@ -60,4 +73,7 @@ footer { font-size: .9rem; border-top: 1px solid #2a1f18; }
   .glow { animation: flicker 3.2s infinite; }
   @keyframes flicker { 0%, 100% { opacity: 1; } 45% { opacity: .75; } 55% { opacity: .9; } }
   .found .glow { animation: none; }
+  .roadbed, .paving, .ribbon, .stamp { transition: stroke .8s, fill .8s, opacity .8s; }
+  .whisper.in { animation: whisper 1.4s ease; }
+  @keyframes whisper { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: none; } }
 }

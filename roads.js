@@ -14,6 +14,33 @@
     'Bridge (promised)', 'Inn of Missing Links', 'here be no pages', 'Toll booth, unmanned',
     'Well of Typos', 'Orchard (planned)', 'Station 404 · closed', 'Village of Dead Links, pop. 0',
   ];
+  // Other unmade roads. None of these pages exist, so each one is another 404 with its own map.
+  const PLACES = [
+    '/a-ferry-to-thursday', '/the-bridge-over-nothing-in-particular', '/lighthouse/for/an/inland/town',
+    '/stairs-down-to-the-sea', '/the-tunnel-under-a-puddle', '/the-station-between-stations',
+    '/roundabout/with/no/exits', '/the-pier-that-points-inland', '/an-orchard-of-streetlamps',
+    '/the-post-office-for-unsent-letters', '/market/that/sells/yesterdays', '/a-lane-that-only-goes-uphill',
+    '/the-bus-stop-for-the-last-bus', '/a-street-named-after-a-typo', '/the-shortcut-that-takes-longer',
+  ];
+  // What the road says as you walk past each stretch of it.
+  const WHISPERS = [
+    s => `This stretch is called “${s}”. It was going to have streetlights. It has opinions instead.`,
+    s => `Mind “${s}”. It was only ever drawn in pencil, so step lightly.`,
+    s => `They planned a bakery on “${s}”. You can still smell the plan.`,
+    s => `Every footstep on “${s}” is the first one. Thank you for that.`,
+    s => `Left at “${s}” would have been the sea. Nobody ever built left.`,
+    s => `“${s}” waited so long it forgot what it was waiting for. Then you came.`,
+  ];
+  const LOG = [
+    '1899 · the surveyor’s ghost: “Drew this road with a pencil that remembers.”',
+    '1918 · the mill: “I was never built either. We keep each other company.”',
+    '1931 · a postman: “Delivered a letter to the end. There was no end. Delivered it anyway.”',
+    '1956 · two people, separately: “We were meant to meet at the end of this road.”',
+    '1977 · a tourist: “Five stars. Would get lost again.”',
+    '1987 · somebody’s dog: “Woof (lost).”',
+    '2003 · a cat: (sat in the middle of the road for eleven hours)',
+    '2014 · a web crawler: “GET / … hello? … hello?”',
+  ];
   // Real pages on this site. Keep in sync with the HTML files.
   const ROUTES = ['/built/', '/about/'];
 
@@ -32,11 +59,11 @@
     };
   }
 
-  function segments(pathname) {
+  function segments(pathname, max = 16) {
     return pathname.split('/').filter(Boolean).map(s => {
       try { s = decodeURIComponent(s); } catch (e) { /* malformed escape: keep raw */ }
       s = s.replace(/\.html?$/i, '').replace(/[-_+.]+/g, ' ').trim();
-      return s.length > 16 ? s.slice(0, 15) + '…' : s;
+      return s.length > max ? s.slice(0, max - 1) + '…' : s;
     }).filter(Boolean).slice(0, 6);
   }
 
@@ -75,14 +102,26 @@
     for (let i = 1; i <= segs.length; i++) {
       pts.push([48 + step * i, Math.max(40, Math.min(240, pts[i - 1][1] + (r() - 0.5) * 130))]);
     }
-    const ghosts = GHOSTS.slice().sort(() => r() - 0.5).slice(0, 3)
+    const shuffle = a => { // Fisher-Yates: same order in every JS engine
+      a = a.slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    };
+    const ghosts = shuffle(GHOSTS).slice(0, 3)
       .map((text, i) => ({ text, x: 30 + r() * 260, y: 30 + i * 90 + r() * 40 }));
+    const no = 400 + Math.floor(r() * 9600), year = 1871 + Math.floor(r() * 90);
+    const name = pick(NAMES), reason = pick(REASONS);
+    const middle = shuffle(WHISPERS), last = segs.length - 1;
+    const whispers = segs.map((s, i) =>
+      i === 0 ? `“${s}”… that’s me. You typed me. Nobody has typed me since ${year}.`
+        : i === last ? `Almost there. “${s}” is where I stop. I always stop there.`
+          : middle[(i - 1) % middle.length](s));
     return {
-      pts, segs, ghosts,
-      no: 400 + Math.floor(r() * 9600),
-      year: 1871 + Math.floor(r() * 90),
-      name: pick(NAMES),
-      reason: pick(REASONS),
+      pts, segs, ghosts, no, year, name, reason, whispers,
+      // The secret: type the road's name (letters and digits only) and it tries to exist.
+      key: segs[last].toLowerCase().replace(/[^\p{L}\p{N}]/gu, '') || 'road',
+      log: shuffle(LOG).slice(0, 2).sort(),
+      signs: shuffle(PLACES.filter(p => p !== pathname)).slice(0, 3),
     };
   }
 

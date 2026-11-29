@@ -8,9 +8,16 @@ Every missing URL is a road that was surveyed and never built. The server return
 
 ## What's in it
 
-- **Seeded map:** the URL is hashed (FNV-1a) into a random seed (mulberry32), which sets the road shape, landmarks, survey number, year, surveyor and reason the road was never built.
+- **You summon the road:** the headline names the road you typed ("The road to “after dark” was never built"), and a counter shows how long it has existed. It lasts until you close the tab.
+- **Paved with your typo:** the road on the map is literally made of the letters of the URL you typed, set along the path.
+- **The road talks:** as the lantern passes each stretch, the road whispers about itself in the first person, using the words from your URL. The whispers are announced to screen readers.
+- **A labyrinth of 404s:** the dead end has a signpost to three more roads that were never built. Each one is another real 404 with its own map, so you can stay lost as long as you like. The road home is always on every map.
+- **Secret:** type the road's name on your keyboard (or press the button in the note) and it briefly builds itself, with tarmac and a population of one, before admitting that roads can't be built from inside a 404.
+- **It notices:** switch tabs and the tab title says the road is still waiting. Get lost on 3 different roads and the office hires you.
+- **Seeded map:** the URL is hashed (FNV-1a) into a random seed (mulberry32), which sets the road shape, landmarks, survey number, year, surveyor, whispers, a fictional visitor log and the signposts.
 - **It knows the way back:** words in the broken URL are compared with the real pages (edit distance), so `/abut` offers "Did you mean /about/?".
 - **The fog remembers:** come back to the same wrong URL and the note says so. The ✦ Compass in the footer lists every wrong road this browser has been lost on. It's stored in `localStorage` only and never sent anywhere.
+- **Three languages:** the "this page doesn't exist, the way home is above" message is also given in Hindi and Spanish.
 - **Sound, with a mute:** a soft wind made with Web Audio. It's silent until you press the button.
 - **Accessible:** text, escape links and the explanation come before the map. The map is keyboard-operable, the note is announced through an `aria-live` region, there's a "light every lamp" skip button, `prefers-reduced-motion` is respected, and it works at 360px.
 
