@@ -2,6 +2,8 @@
 
 A 404 page for the haX.baby 404 Hackathon (**Haunted** world).
 
+**Live:** https://parramnainani.github.io/ · try https://parramnainani.github.io/old/mill/lane/after-dark
+
 Every missing URL is a road that was surveyed and never built. The server returns a real **HTTP 404** and draws a fogged survey map made from that exact URL: its words become street names, and the same wrong URL always draws the same map. Drag a lantern (or use the arrow keys) to follow the dotted road to its dead end and read the night cartographer's note. The road home is marked in green, and a plain **Take the road home** link is always visible above the map.
 
 ## What's in it
@@ -38,7 +40,7 @@ node dev-server.mjs   # http://localhost:4040
 
 ## 404 routing
 
-Netlify, Cloudflare Pages and GitHub Pages all serve a top-level `404.html` **with status 404** for any path that doesn't exist, so no config or redirects are needed. Deploy the folder as-is.
+Netlify, Cloudflare Pages and GitHub Pages all serve a top-level `404.html` **with status 404** for any path that doesn't exist, so no config or redirects are needed. Deploy the folder as-is. The live site is GitHub Pages served from `main` at the domain root. It has to be at the root, because a project subpath like `/repo/` would leave missing root URLs to GitHub's default 404.
 
 There's no SPA catch-all and no redirect to `/404`.
 
