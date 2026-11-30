@@ -3,21 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About · Office of Unmade Roads</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%95%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0D0C0B">
+<title>Field guide for the lost · Office of Unmade Roads</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='%23F8A91F'/%3E%3Cpath d='M11 26 15 6M21 26 17 6' stroke='%230D0C0B' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
-<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,400;0,700;0,800;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/style.css?v=6">
 </head>
 <body>
+<header class="nav">
+  <a class="wordmark" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7"/><path d="M11 26 15 6M21 26 17 6"/></svg><span>Office of Unmade Roads</span></a>
+  <nav class="nav-links" aria-label="Built roads"><a href="/">Front desk</a><a href="/about/" aria-current="page">Field guide</a><a href="/built/">Register</a></nav>
+</header>
+
 <main>
-  <p class="bureau">About the office</p>
-  <h1>Every wrong turn is a place</h1>
-  <p class="lede">This site is an entry for the haX.baby 404 Hackathon (Haunted world). Its real product is the error page.</p>
-  <p>When you visit an address that doesn’t exist, the server answers with a true HTTP 404 and shows a survey map made from that exact address. The words in the URL become street names. The same wrong URL always draws the same map, so a place you got lost in once is still there next time.</p>
-  <p>Under the fog is a note from the night cartographer at the end of the road, and the road home is always marked in green.</p>
-  <p><a href="/">Back to the front desk</a></p>
+  <header class="page-head">
+    <p class="meta"><span>Field guide</span><span>For the lost on purpose</span></p>
+    <h1 class="display">Field guide <em>for the lost.</em></h1>
+    <p class="lede">Every address on this site that does not exist is a road that was surveyed and never built. Here is how to find one, and what to look for once you are there. The secrets are folded shut, so you can still find them yourself.</p>
+  </header>
+
+  <section class="chapter" aria-labelledby="how">
+    <header class="chapter-head">
+      <p class="chapter-no">01</p>
+      <h2 id="how">How to get lost</h2>
+      <p class="chapter-intro">Six stops, from the front desk to the atlas.</p>
+    </header>
+    <ol class="steps">
+      <li><div><h3>Pick a wrong address</h3><p>Use the search at the <a href="/">front desk</a>, or type anything after the slash in your address bar, like <code>/the-sea-road</code> or <code>/a/b/c</code>. Every one is a real HTTP 404, and every one is a different road.</p></div></li>
+      <li><div><h3>Arrive</h3><p>You drive down the road at speed, past a sign for each part of the address, until it ends at a barrier. The way home is always the teal sign under the headline.</p></div></li>
+      <li><div><h3>Read the address</h3><p>Chapter one is the surveyor’s reading of what you typed: what kind of road it is, where it was going to lead, and a note on every stretch.</p></div></li>
+      <li><div><h3>Walk the map</h3><p>The survey map is fogged over. Drag the lantern, or select the map and use the arrow keys, along the road to the orange ✕. The road talks as you go.</p></div></li>
+      <li><div><h3>Open the card</h3><p>At the ✕ the fog goes back into the lamp and a sealed card turns over with the cartographer’s note.</p></div></li>
+      <li><div><h3>Keep going</h3><p>The atlas at the bottom holds more roads that were never built. Spin it and jump to one. The road home runs through every one of them.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="chapter" aria-labelledby="look">
+    <header class="chapter-head">
+      <p class="chapter-no">02</p>
+      <h2 id="look">Things to look for</h2>
+      <p class="chapter-intro">Each one is folded shut. Open only the ones you give up on.</p>
+    </header>
+    <div class="spoilers">
+      <details><summary>Something in the road at the very start</summary><p>The traffic cones in front of the barrier can be kicked. Click or tap one.</p></details>
+      <details><summary>The barrier is not as closed as it looks</summary><p>Knock on it four times, quickly: click it, or press <kbd>K</kbd> four times. Past it, the road goes on. It also lifts by itself at four minutes past every hour.</p></details>
+      <details><summary>Wait at the barrier for a while</summary><p>Lightning. Look past the barrier while it lasts. Someone is walking down the road that isn’t there, a little further away each time.</p></details>
+      <details><summary>You are not the only one on the map</summary><p>Another lantern walks a little way ahead of you, and it leaves footprints. Catch up and it is suddenly further on. Nobody knows whose it is.</p></details>
+      <details><summary>Roads like to hear their own names</summary><p>Type the road’s name (just the letters, for example <code>afterdark</code>) anywhere on the page, or click the word “names” in the cartographer’s note. The road will try very hard to exist.</p></details>
+      <details><summary>Different words, different places</summary><p>The page reads what you typed. Try <code>/wp-admin</code>, <code>/asdf</code>, <code>/ghost</code>, <code>/this-does-not-exist</code> or <code>/blog/2019/hello</code> and see which district you end up in.</p></details>
+      <details><summary>The road remembers</summary><p>It knows whether you typed it by hand, came from another road, or followed a link. Come back to the same road and the note notices. Get lost on three different roads and the office offers you a job. Switch to another tab and come back, too.</p></details>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="notes">
+    <header class="chapter-head">
+      <p class="chapter-no">03</p>
+      <h2 id="notes">Sound, access, and how it is built</h2>
+    </header>
+    <div class="prose">
+      <p><strong>Sound</strong> is on, but nothing plays until your first click, tap or key press, because browsers insist on it. You will hear wind, small effects and, now and then, the road reading its lines aloud in a low voice. Mute it with the Sound button in the top corner of any unmade road. The office remembers your choice.</p>
+      <p><strong>Without a mouse, or without motion:</strong> everything works from the keyboard, the road’s lines are announced to screen readers, and “Skip the walk” opens the map without walking it. If your device asks for reduced motion, the drive, the smoke, the flips and the dust all stand still.</p>
+      <p><strong>Built with</strong> plain HTML, CSS and JavaScript on GitHub Pages, which serves the error page with a true HTTP 404 for any missing address. The road, the map, the notes and the district are all worked out from the address itself, so the same wrong URL always leads to the same place. Source, credits and AI disclosure are in <a href="https://github.com/ParramNainani/parramnainani.github.io">the repository</a>.</p>
+    </div>
+  </section>
 </main>
+
+<footer class="foot">
+  <a class="wordmark" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7"/><path d="M11 26 15 6M21 26 17 6"/></svg><span>Office of Unmade Roads</span></a>
+  <p>An entry for the 404 Hackathon · <a href="/">Front desk</a></p>
+</footer>
 </body>
 </html>

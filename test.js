@@ -21,6 +21,20 @@ assert.strictEqual(s.hills.length, 3);
 assert.ok(s.river.xs.length === 6 && s.river.xs.every(x => x >= 150 && x <= 340), 'river stays left of the map margin');
 assert.ok(s.woods.flat().every(([x, y]) => x > 0 && x < 380 && y > 0 && y < 300), 'woods stay on the map');
 
+// the reader works for any address
+assert.strictEqual(R.read('/wp-admin').theme, 'gate');
+assert.strictEqual(R.read('/asdf').theme, 'mash');
+assert.strictEqual(R.read('/this-does-not-exist').theme, 'meta');
+assert.strictEqual(R.read('/old/mill/lane/after-dark').theme, 'night');
+assert.strictEqual(R.read('/blog/2019/03/hello-world').theme, 'story');
+assert.strictEqual(R.read('/blog/2019/03/hello-world').year, 2019);
+assert.strictEqual(R.read('/old/mill').theme, 'plain');
+assert.strictEqual(R.read('/photo.jpg').notes[0].text, 'a painting of a road, hung where a road should be.');
+assert.strictEqual(R.read('/ABOUT-NOTHING').notes[0].seg, '/ABOUT-NOTHING');
+assert.deepStrictEqual(R.read('/a/b').notes.map(n => n.seg), ['/a', '/b']);
+assert.deepStrictEqual(R.read('/x/y/z'), R.read('/x/y/z'), 'readings are deterministic');
+assert.doesNotThrow(() => R.read('/%E0%A4%A'));
+
 assert.strictEqual(R.guess('/abut'), '/about/');
 assert.strictEqual(R.guess('/blog/buit'), '/built/');
 assert.strictEqual(R.guess('/ABOUT/team'), '/about/');

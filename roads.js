@@ -134,7 +134,99 @@
     };
   }
 
-  const api = { hash, rng, segments, lev, guess, survey };
+  // ---------- Reading an address: what kind of road is this, and what is each stretch? ----------
+  const THEMES = { // [district, what it was going to lead to, what the road says about itself]
+    gate: ['the Gatehouse Quarter', 'a door that only opens from the other side', 'Robots walk me every night, looking for a door. There is no door. There was never a door.'],
+    market: ['the Closed Market', 'a market that sells things nobody stocked', 'Somewhere ahead a till is still ringing up an order that was never placed.'],
+    story: ['the Library of Unwritten Posts', 'a library of posts that were never written', 'Every stretch of me is a draft. None of us were ever published.'],
+    people: ['the Empty Office', 'an office where everyone has just stepped out', 'The people you were looking for moved away before I was finished.'],
+    water: ['the Drowned Parish', 'a harbour for boats that never came', 'Listen. That is not wind. That is a sea nobody ever dug.'],
+    night: ['the Night Parish', 'something that only exists after dark', 'You are walking a haunted road. It is very happy to have company.'],
+    meta: ['the Paradox Sorting Office', 'a page that does not exist, which now exists, which is a problem', 'You asked for a road that does not exist, and here I am. Please do not tell the office.'],
+    mash: ['Keyboard Heath', 'whatever the cat meant when it walked across the keyboard', 'A cat surveyed me. The cat was very confident.'],
+    test: ['the Proving Grounds', 'a test that nobody finished writing', 'Every road is a test road if you squint. You passed.'],
+    home: ['the Outskirts of Home', 'home, but slightly to the left', 'You were looking for home. It is close. Follow the green line.'],
+    time: ['the Archive of Dates', 'a day that was planned and then cancelled', 'I still think it is the day I was planned. Please do not tell me otherwise.'],
+    plain: ['the Unmapped Districts', 'something nobody wrote down', 'Nobody remembers what I was for. You might be the first to ask.'],
+  };
+  const LEX = {};
+  Object.entries({
+    gate: 'admin administrator login logout signin sign-in signup register auth dashboard wp-admin wp-login wp-login.php phpmyadmin root config .env env xmlrpc xmlrpc.php cgi-bin console panel secret private password api',
+    market: 'shop store cart checkout buy product products price pricing sale order orders pay payment basket',
+    story: 'blog post posts article articles news story stories read docs doc wiki journal chapter',
+    people: 'about team contact us me careers jobs people staff hello hi founder',
+    water: 'sea ocean river lake beach harbour harbor port ferry pier bridge rain water canal',
+    night: 'ghost ghosts haunted dark night moon midnight dead lost fog shadow spooky witch grave after-dark',
+    meta: '404 error missing notfound not-found does-not-exist doesnt-exist nonexistent nothing null undefined void nowhere broken this-does-not-exist page-not-found',
+    test: 'test tests testing demo example sample foo bar baz temp tmp random hello-world lorem ipsum',
+    home: 'home index main start default welcome homepage index.html',
+    time: 'jan feb mar apr jun jul aug sep sept oct nov dec january february march april may june july august september october november december monday tuesday wednesday thursday friday saturday sunday today yesterday tomorrow',
+  }).forEach(([t, words]) => words.split(' ').forEach(w => { LEX[w] = t; }));
+  const NOTES = {
+    gate: 'a gatehouse. The guard left years ago and took the door with him.',
+    market: 'a stall with its shutters down. A price tag flaps in the wind.',
+    story: 'a chapter that was planned and never written.',
+    people: 'a doorbell that nobody answers.',
+    water: 'wet ground. The map is still damp here.',
+    night: 'unlit. Do not linger, and do not look back.',
+    meta: 'this stretch knows it isn’t real. It is handling it well.',
+    test: 'a temporary road that became permanent, like most of them.',
+    home: 'almost home. Not quite.',
+    time: 'a date. This stretch still thinks it is that day.',
+    mash: 'no vowels survived the survey. Keyboard footprints, probably a cat’s.',
+  };
+  const FILES = {
+    php: 'a toll house that runs on PHP. Closed since 2009.', html: 'an old inn built of plain HTML.', htm: 'an even older inn, built of HTM.',
+    asp: 'a coaching house nobody has updated.', jpg: 'a painting of a road, hung where a road should be.', jpeg: 'a painting of a road, hung where a road should be.',
+    png: 'a transparent road. You can see straight through it.', gif: 'a road that loops forever.', pdf: 'a road printed in a document nobody opened.',
+    js: 'a road that runs itself, badly.', css: 'a very well-dressed road that goes nowhere.', txt: 'a road written in plain text, no punctuation.',
+    json: 'a road with too many curly brackets.', xml: 'a road wrapped in angle brackets.', env: 'a locked shed. Nothing to see. Move along.',
+  };
+  const ODD = [
+    'where the fog is thickest.', 'the surveyor wrote this name twice, then crossed both out.', 'a bend that bends back on itself.',
+    'the milestones here are all blank.', 'a crossing for something with too many legs.', 'the trees here lean toward the road.',
+    'something was buried here. Possibly a sign.', 'the gravel is warm at night.', 'no birds.', 'it hums at 40.4 MHz.',
+    'the map tore here and was mended with thread.', 'every lamp post here points somewhere else.',
+  ];
+  function themeOf(s) {
+    if (LEX[s]) return LEX[s];
+    for (const w of s.replace(/\.[a-z0-9]{2,4}$/, '').split(/[-_+.\s]+/)) if (LEX[w]) return LEX[w];
+    if (/^(19|20)\d\d$/.test(s)) return 'time';
+    const letters = s.replace(/[^a-z]/g, '');
+    if (letters.length >= 3 && (!/[aeiouy]/.test(letters) || /qwer|asdf|zxcv|hjkl|uiop|(.)\1\1/.test(letters))) return 'mash';
+    return null;
+  }
+  function noteFor(seg, s, t, r) {
+    const ext = (s.match(/\.([a-z0-9]{2,4})$/) || [])[1];
+    if (ext && FILES[ext]) return FILES[ext];
+    if (t === 'time' && /^\d+$/.test(s)) return `the year ${s}. The road remembers it fondly.`;
+    if (t) return NOTES[t];
+    if (/^\d+$/.test(s)) return `milepost ${s}. Nobody knows what it counts.`;
+    if (s.length === 1) return 'a stretch so short it is only a letter.';
+    if (/[A-Z]{3}/.test(seg) && seg === seg.toUpperCase()) return 'shouted. Roads hear better in lowercase.';
+    if (s.length >= 18) return 'a long stretch. The surveyor ran out of ink halfway.';
+    return ODD[Math.floor(r() * ODD.length)];
+  }
+  // Works for any address: classifies the road and annotates every part of it.
+  function read(pathname) {
+    const r = rng(hash(pathname) ^ 0x404), score = {};
+    let first = null;
+    const used = new Set();
+    const raw = pathname.split('/').filter(Boolean).slice(0, 8).map(s => { try { return decodeURIComponent(s); } catch (e) { return s; } });
+    const notes = raw.map(seg => {
+      const s = seg.toLowerCase(), t = themeOf(s);
+      if (t) { score[t] = (score[t] || 0) + 1; first = first || t; }
+      let text = noteFor(seg, s, t, r);
+      if (used.has(text)) text = ODD[Math.floor(r() * ODD.length)]; // repeated stretches still read differently
+      used.add(text);
+      return { seg: '/' + seg, text };
+    });
+    const theme = Object.keys(score).sort((a, b) => score[b] - score[a] || (b === first) - (a === first))[0] || 'plain';
+    const [district, planned, line] = THEMES[theme], yr = raw.find(s => /^(19|20)\d\d$/.test(s));
+    return { theme, district, planned, line, notes, year: yr ? +yr : null };
+  }
+
+  const api = { hash, rng, segments, lev, guess, survey, read };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Roads = api;
 })(this);

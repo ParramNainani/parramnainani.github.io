@@ -4,47 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0e0a0b">
+<meta name="theme-color" content="#0D0C0B">
 <title>404 · This road was never built · Office of Unmade Roads</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%95%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='%23F8A91F'/%3E%3Cpath d='M11 26 15 6M21 26 17 6' stroke='%230D0C0B' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,400;0,700;0,800;1,300;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <!-- Absolute paths: this page is served at any depth, e.g. /a/b/c. -->
-<link rel="stylesheet" href="/style.css?v=3">
+<link rel="stylesheet" href="/style.css?v=6">
 </head>
 <body>
 <a class="skip" href="#ways-out">Skip to the way home</a>
-<div class="tape" aria-hidden="true"><div class="tape-track" data-tape></div></div>
-<header class="topbar">
-  <a class="brand" href="/"><span class="brand-x" aria-hidden="true">✕</span> Office of Unmade Roads</a>
-  <span class="live" aria-hidden="true"><i></i> Night shift · <span id="clock">--:--:--</span></span>
-  <button class="sound" id="sound" type="button" aria-pressed="false">Sound: off</button>
+<header class="nav over">
+  <a class="wordmark" href="/">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7"/><path d="M11 26 15 6M21 26 17 6"/></svg>
+    <span>Office of Unmade Roads</span>
+  </a>
+  <nav class="nav-links" aria-label="Built roads"><a href="/">Front desk</a><a href="/about/">Field guide</a><a href="/built/">Register</a></nav>
+  <button class="sound" id="sound" type="button" aria-pressed="true"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="sound-label">Sound on</span></button>
 </header>
 
 <main>
   <section class="hero">
     <canvas id="drive" class="drive" aria-hidden="true"></canvas>
-    <div class="hero-content">
-      <p class="kicker"><i></i> HTTP 404 · Page not found · Survey Nº <span data-no>—</span></p>
-      <h1><span class="h1-small">The road to</span> <span class="h1-name" id="headline">this address</span> <span class="h1-small">was never built.</span></h1>
-      <p class="lede">You followed <code id="path">this address</code>, but no page lives there. It may have been mistyped, moved, or only ever planned. Nothing is wrong on your side.</p>
-      <p class="summon">By typing it, though, you summoned the road. It has existed for <span id="age">0 seconds</span>, it will last until you close this tab, and it would very much like to be walked once.</p>
-      <nav class="signs" id="ways-out" aria-label="Ways out">
-        <a class="sign sign-home" href="/"><span class="sign-arrow" aria-hidden="true">←</span><span><b>Take the road home</b><small>Always open · 0.404 km</small></span></a>
-        <a class="sign sign-guess" id="guess" href="/" hidden><span class="sign-arrow" aria-hidden="true">?</span><span><b id="guess-text">Did you mean …?</b><small>A road that exists</small></span></a>
-        <button class="sign sign-back" id="back" type="button" hidden><span class="sign-arrow" aria-hidden="true">↩</span><span><b>Go back</b><small>U-turn permitted</small></span></button>
+    <div class="hero-inner">
+      <p class="meta"><span>Error 404</span><span id="district">the Unmapped Districts</span><span>Survey <span data-no>—</span></span></p>
+      <h1 class="display"><span>The road to</span> <em id="headline">this address</em> <span>was never built.</span></h1>
+      <p class="hero-lede">No page lives at <code id="path">this address</code>. It may have been mistyped, moved, or only ever planned. Nothing is wrong on your side.</p>
+      <nav class="actions" id="ways-out" aria-label="Ways out">
+        <a class="sign" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Take the road home</b><small>Always open</small></span></a>
+        <a class="btn-ghost" id="guess" href="/" hidden><span id="guess-text">Did you mean …?</span></a>
+        <button class="btn-ghost" id="back" type="button" hidden>Go back</button>
       </nav>
-      <p class="tri"><span lang="hi">यह पेज मौजूद नहीं है। घर का रास्ता ऊपर है।</span> <span aria-hidden="true">·</span> <span lang="es">Esta página no existe. El camino a casa está arriba.</span></p>
+      <p class="hero-foot"><span>You summoned this road by typing it. It has existed for <span id="age">0 seconds</span> and was going to lead to <span id="planned">somewhere</span>.</span><span lang="hi">यह पेज मौजूद नहीं है। घर का रास्ता ऊपर है।</span><span lang="es">Esta página no existe. El camino a casa está arriba.</span></p>
     </div>
   </section>
 
-  <section class="survey" id="survey" aria-labelledby="map-title">
-    <header class="survey-head reveal">
-      <p class="label">Exhibit A · survey map, recovered from the fog</p>
+  <section class="chapter" id="reading" aria-labelledby="reading-title">
+    <header class="chapter-head">
+      <p class="chapter-no">01</p>
+      <h2 id="reading-title">What the address says about itself</h2>
+      <p class="chapter-intro">The surveyor’s reading of what you typed, one stretch at a time.</p>
+    </header>
+    <ol class="specimen" id="specimen"></ol>
+    <dl class="verdict" id="verdict"></dl>
+  </section>
+
+  <section class="chapter" id="survey" aria-labelledby="map-title">
+    <header class="chapter-head reveal">
+      <p class="chapter-no">02</p>
       <h2 id="map-title">Walk the road that isn’t there</h2>
-      <p id="map-help" class="help">The map is fogged over. Move the lantern (drag, or select the map and use the arrow keys) along the road, which is paved with the address you typed, to the red ✕ where it ends. The road talks as you walk it.</p>
+      <p class="chapter-intro" id="map-help">Carry the lantern along the road to the ✕ where it ends: drag it, or select the map and use the arrow keys. The road talks as you walk it. You may not be the only one walking it.</p>
     </header>
     <div class="survey-grid">
       <div class="map reveal-circle" id="map" tabindex="0" role="group" aria-labelledby="map-title" aria-describedby="map-help">
@@ -53,37 +64,30 @@
         <canvas id="dust" class="dust" aria-hidden="true"></canvas>
       </div>
       <aside class="instrument reveal" aria-hidden="true">
-        <p class="label">Field instrument Nº 404</p>
-        <div>
+        <div class="dial-wrap">
           <svg class="dial" viewBox="-50 -50 100 100">
             <circle r="47" class="dial-face"/>
             <g id="dial-ticks"></g>
             <g id="needle"><path d="M0 -36 L5 0 L-5 0 Z" class="needle-a"/><path d="M0 30 L4 0 L-4 0 Z" class="needle-b"/></g>
             <circle r="3.5" class="dial-pin"/>
           </svg>
-          <p class="dial-cap">Compass · points home, not north</p>
+          <p class="dial-cap">Points home, not north</p>
         </div>
-        <div>
-          <p class="label">Road’s end</p>
-          <div class="meter" id="meter"></div>
-          <p class="reading" id="warmth">Cold</p>
+        <div class="stats">
+          <div class="stat"><span class="stat-label">To the end</span><span class="stat-value" id="dist">—</span></div>
+          <div class="progress"><i id="progress"></i></div>
+          <div class="stat"><span class="stat-label">Whispers heard</span><span class="stat-value" id="heard">0</span></div>
         </div>
-        <dl class="readout">
-          <div><dt>Lat</dt><dd id="lat">—</dd></div>
-          <div><dt>Lon</dt><dd id="lon">—</dd></div>
-          <div><dt>To the ✕</dt><dd id="dist">—</dd></div>
-          <div><dt>Whispers</dt><dd id="heard">0</dd></div>
-        </dl>
       </aside>
     </div>
-    <div class="caption" aria-hidden="true"><span class="caption-who">The road says</span><p id="caption">…the road is quiet. Walk it with the lantern.</p></div>
+    <figure class="voice" aria-hidden="true"><blockquote id="caption">…the road is quiet. Walk it with the lantern.</blockquote><figcaption>The road</figcaption></figure>
     <p class="sr-only" id="whisper" aria-live="polite"></p>
-    <div class="tools"><button class="btn" id="lamps" type="button">Skip the search: light every lamp</button></div>
+    <div class="tools"><button class="btn-ghost" id="lamps" type="button">Skip the walk and light every lamp</button></div>
     <div class="card" id="card">
       <div class="card-inner">
         <div class="card-face card-front" aria-hidden="true">
-          <p class="label">Sealed survey · Nº <span data-no>—</span></p>
-          <p class="seal">✕</p>
+          <p class="card-label">Sealed survey <span data-no>—</span></p>
+          <div class="seal"><svg viewBox="0 0 32 32"><path d="M11 26 15 6M21 26 17 6"/></svg></div>
           <p class="card-msg">Found at the end of the road.<br>It opens when someone gets there.</p>
         </div>
         <article class="card-face card-back note" id="note" aria-live="polite">
@@ -93,58 +97,68 @@
     </div>
   </section>
 
-  <section class="atlas" id="atlas" aria-labelledby="atlas-title">
-    <header class="reveal">
-      <p class="label">The atlas of wrong turns</p>
+  <section class="chapter" id="atlas" aria-labelledby="atlas-title">
+    <header class="chapter-head reveal">
+      <p class="chapter-no">03</p>
       <h2 id="atlas-title">Other roads that were never built</h2>
-      <p class="help">Spin the atlas (drag it, or use the buttons). Every card is another wrong address, and each one is a real 404 with its own map. The road home is on every one.</p>
+      <p class="chapter-intro">Spin the atlas by dragging it or with the buttons. Every card is another wrong address with its own map, and the road home runs through all of them.</p>
     </header>
     <div class="stage" id="stage"><ul class="ring" id="ring"></ul></div>
     <div class="ring-controls">
-      <button class="btn" id="prev" type="button">← Previous road</button>
-      <button class="btn" id="next" type="button">Next road →</button>
+      <button class="btn-ghost" id="prev" type="button">Previous road</button>
+      <button class="btn-ghost" id="next" type="button">Next road</button>
     </div>
   </section>
 </main>
 
-<div class="tape" aria-hidden="true"><div class="tape-track" data-tape></div></div>
-<footer>
+<footer class="foot">
+  <a class="wordmark" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7"/><path d="M11 26 15 6M21 26 17 6"/></svg><span>Office of Unmade Roads</span></a>
+  <p>HTTP 404 · Page not found · <a href="/">Front desk</a> · <a href="/about/">Field guide</a></p>
   <details>
-    <summary>✦ Compass</summary>
-    <p>Roads you have been lost on, remembered only by this browser:</p>
+    <summary>Roads you have been lost on</summary>
     <ol id="atlas-list"></ol>
   </details>
-  <p>HTTP 404 · Page not found · <a href="/">Home</a></p>
 </footer>
 <div class="warp" aria-hidden="true"></div>
 
-<script src="/roads.js?v=3"></script>
+<script src="/roads.js?v=6"></script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const path = location.pathname;
   const show = p => { try { return decodeURI(p); } catch (e) { return p; } };
-  const S = Roads.survey(path);
+  const S = Roads.survey(path), RD = Roads.read(path);
   const name = Roads.segments(path, 44).pop() || S.segs[S.segs.length - 1]; // map labels stay short, prose gets the long name
   const W = 480, H = 300; // map viewBox
   const loop = fn => { const f = t => { fn(t); requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  const TINT = { gate: '236,100,38', market: '248,169,31', story: '245,237,228', people: '255,170,150', water: '90,170,200', night: '140,120,255',
+    meta: '120,220,190', mash: '255,140,60', test: '120,220,200', home: '0,170,160', time: '220,190,140', plain: '248,169,31' }[RD.theme];
 
   // ---------- Words ----------
   $('path').textContent = show(path).length > 60 ? show(path).slice(0, 59) + '…' : show(path);
-  $('headline').textContent = `“${name}”`;
+  $('headline').textContent = name;
+  $('district').textContent = RD.district;
+  $('planned').textContent = RD.planned;
   document.querySelectorAll('[data-no]').forEach(e => { e.textContent = S.no; });
   document.title = `404 · The road to “${name}” · Office of Unmade Roads`;
-  const tape = ['ROAD NOT FOUND', 'HTTP 404', `THE ROAD TO “${name.toUpperCase()}” WAS NEVER BUILT`, `SURVEY Nº ${S.no}`,
-    'FOLLOW THE GREEN LINE HOME', 'DO NOT FEED THE FOG', 'KICK THE CONES'].join(' ✦ ') + ' ✦ ';
-  document.querySelectorAll('[data-tape]').forEach(e => { e.textContent = tape.repeat(4); });
   const born = Date.now();
   const tick = () => {
     const s = Math.floor((Date.now() - born) / 1000);
     $('age').textContent = s < 60 ? `${s} second${s === 1 ? '' : 's'}` : `${Math.floor(s / 60)} min ${s % 60} s`;
-    $('clock').textContent = new Date().toLocaleTimeString([], { hour12: false });
   };
   tick(); setInterval(tick, 1000);
+
+  // The road knows how you got here (nothing leaves this browser).
+  const hr = new Date().getHours(), when = hr < 5 ? 'in the middle of the night' : hr < 12 ? 'this morning' : hr < 18 ? 'this afternoon' : 'this evening';
+  const at = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  let came = `You came straight to me, no link, at ${at} ${when}. Nobody comes straight to me.`;
+  try {
+    const ref = document.referrer && new URL(document.referrer);
+    if (ref && ref.host === location.host) came = 'You came here from another road. They talk about you, you know.';
+    else if (ref) came = `Someone at ${ref.host} pointed you here. I wonder why.`;
+  } catch (e) {}
+  S.whispers[0] = `“${S.segs[0]}”… that’s me. ${came}`;
 
   // ---------- Ways out ----------
   const g = Roads.guess(path);
@@ -167,8 +181,9 @@
     $('atlas-list').appendChild(li);
   }
 
-  // ---------- Sound (silent until asked) ----------
-  let ctx, master, on = false;
+  // ---------- Sound and voice: on by default, but silent until the first click or key press ----------
+  let ctx, master, noise, on = true;
+  try { on = localStorage.getItem('unmade-sound') !== 'off'; } catch (e) {}
   function tone(f, dur, type, vol, delay) {
     if (!on || !ctx) return;
     const o = ctx.createOscillator(), gn = ctx.createGain(), t = ctx.currentTime + (delay || 0);
@@ -182,38 +197,110 @@
     whisper: () => { tone(196, 1.4, 'sine', 0.05); tone(207.6, 1.4, 'sine', 0.05); },
     stamp: () => { tone(60, 0.35, 'square', 0.12); tone(120, 0.2, 'triangle', 0.1); },
     kick: () => { tone(180, 0.12, 'square', 0.07); tone(90, 0.2, 'sine', 0.12); },
+    knock: () => { tone(110, 0.12, 'square', 0.1); tone(70, 0.2, 'sine', 0.14); },
+    creak: () => { tone(90, 1.2, 'sawtooth', 0.04); tone(95, 1.2, 'sawtooth', 0.04, 0.05); },
     build: () => [262, 330, 392, 523, 659].forEach((f, i) => tone(f, 0.5, 'triangle', 0.08, i * 0.12)),
     crumble: () => [523, 415, 330, 262, 196].forEach((f, i) => tone(f, 0.6, 'sine', 0.06, i * 0.14)),
     warp: () => [110, 220, 440, 880, 1760].forEach((f, i) => tone(f, 0.25, 'sawtooth', 0.04, i * 0.09)),
+    thunder: () => {
+      if (!on || !ctx) return;
+      const src = ctx.createBufferSource(), lp = ctx.createBiquadFilter(), gn = ctx.createGain(), t = ctx.currentTime;
+      src.buffer = noise; lp.type = 'lowpass'; lp.frequency.value = 160;
+      gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(0.35, t + 0.15); gn.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
+      src.connect(lp).connect(gn).connect(master); src.start(t); src.stop(t + 2.3);
+    },
   };
-  $('sound').onclick = () => {
-    if (!ctx) {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-      const buf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), data = buf.getChannelData(0);
-      let last = 0;
-      for (let i = 0; i < data.length; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; data[i] = last * 3.5; }
-      const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
-      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
-      const wind = ctx.createGain(); wind.gain.value = 0.18;
-      src.connect(lp).connect(wind).connect(master); src.start();
-    }
-    on = !on;
-    master.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, 0.3);
+  // The road speaks with the most human voice this browser has: neural "Natural"/"Online" voices first.
+  let voice = null;
+  function pickVoice() {
+    const rank = v => (/natural|neural/i.test(v.name) ? 8 : 0) + (/online/i.test(v.name) ? 3 : 0) + (/google/i.test(v.name) ? 2 : 0)
+      + (/(aria|jenny|guy|ryan|sonia|libby|emma|andrew|samantha|daniel|serena|moira|karen)/i.test(v.name) ? 2 : 0) + (/en-GB/i.test(v.lang) ? 1 : 0);
+    const best = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang)).sort((a, b) => rank(b) - rank(a))[0];
+    voice = best && rank(best) >= 2 ? best : null; // old robotic system voices only: stay silent, captions still show
+  }
+  if (window.speechSynthesis) { pickVoice(); speechSynthesis.addEventListener('voiceschanged', pickVoice); }
+  function speak(t) {
+    if (!on || !ctx || !voice) return; // ctx exists only after a gesture, which speech needs too
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t.replace(/[“”]/g, ''));
+    u.voice = voice;
+    u.rate = 0.92; u.pitch = 0.92; u.volume = 0.9;
+    speechSynthesis.speak(u);
+  }
+  function startAudio() {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+    noise = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
+    const data = noise.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < data.length; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; data[i] = last * 3.5; }
+    const src = ctx.createBufferSource(); src.buffer = noise; src.loop = true;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
+    const wind = ctx.createGain(); wind.gain.value = 0.18;
+    src.connect(lp).connect(wind).connect(master); src.start();
+    master.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, 0.8); // wind fades in
+  }
+  function setSound(v) {
+    on = v;
+    try { localStorage.setItem('unmade-sound', on ? 'on' : 'off'); } catch (e) {}
     $('sound').setAttribute('aria-pressed', on);
-    $('sound').textContent = on ? 'Sound: on' : 'Sound: off';
-    if (on) sfx.whisper();
+    $('sound-label').textContent = on ? 'Sound on' : 'Sound off';
+    if (ctx) master.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, 0.3);
+    if (!on && window.speechSynthesis) speechSynthesis.cancel();
+  }
+  setSound(on);
+  $('sound').onclick = () => {
+    startAudio(); setSound(!on);
+    if (on) { sfx.whisper(); speak(`Survey number ${[...String(S.no)].join(' ')}. The road to ${name}. Never built.`); }
   };
+  // Browsers only allow audio after the visitor's first click, tap or key press, so the sound wakes up then.
+  for (const ev of ['pointerdown', 'keydown', 'click', 'touchend']) addEventListener(ev, startAudio, true);
 
-  // ---------- Effect: 3D flythrough + hyperspace down the address you typed, with kickable cones ----------
+  // ---------- The surveyor's reading: every part of the address, decoded ----------
+  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ▒░▓§¶#%&';
+  const scramble = t => [...t].map(ch => (ch === ' ' ? ' ' : GLYPHS[Math.floor(Math.random() * GLYPHS.length)])).join('');
+  function decode(node, text, delay) {
+    const t0 = performance.now() + delay, dur = 700 + text.length * 14;
+    (function f(now) {
+      const q = (now - t0) / dur;
+      node.textContent = q <= 0 ? node.textContent : [...text].map((ch, i) => (ch === ' ' || i / text.length < q ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)])).join('');
+      if (q < 1) requestAnimationFrame(f);
+    })(performance.now());
+  }
+  const notes = RD.notes.slice();
+  if (location.search) notes.push({ seg: location.search.slice(0, 40), text: 'a detour. Roads do not take detours, but this one appreciates the thought.' });
+  if (location.hash) notes.push({ seg: location.hash.slice(0, 40), text: 'a hidden turning. Only you know where it goes.' });
+  const decoders = notes.map(nt => {
+    const li = document.createElement('li'), seg = document.createElement('code'), anno = document.createElement('p');
+    const sr = document.createElement('span'), vis = document.createElement('span');
+    seg.className = 'seg'; seg.textContent = nt.seg;
+    anno.className = 'anno'; sr.className = 'sr-only'; sr.textContent = nt.text;
+    vis.setAttribute('aria-hidden', 'true'); vis.textContent = reduce ? nt.text : scramble(nt.text);
+    anno.append(sr, vis); li.append(seg, anno); $('specimen').appendChild(li);
+    return delay => { if (!reduce) decode(vis, nt.text, delay); };
+  });
+  for (const [k, v] of [['Classification', RD.district], ['It was going to lead to', RD.planned], ['Surveyed', `${RD.year || S.year}, by ${S.name}`],
+    ['Status', 'never built'], ['Known travellers', 'you, and one other']]) {
+    const d = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = k; dd.textContent = v; d.append(dt, dd); $('verdict').appendChild(d);
+  }
+  new IntersectionObserver((es, o) => {
+    if (!es[0].isIntersecting) return;
+    o.disconnect();
+    decoders.forEach((f, i) => f(i * 160));
+  }, { threshold: 0.2 }).observe($('reading'));
+
+  // ---------- Hero: 3D flythrough + hyperspace down the address you typed; cones, lightning, a barrier that lifts ----------
   const drive = $('drive'), dc = drive.getContext('2d');
-  let DW = 0, DH = 0, DD = 1, wide = true, heroOn = true, start = 0, lastNow = 0, kicked = false;
-  const GAP = 40, BAR = (S.segs.length + 1) * GAP, STOP = BAR - 12, ROAD = 7, CAM = 2.4, NEAR = 1;
-  let T = reduce ? STOP : 0;
+  let DW = 0, DH = 0, DD = 1, wide = true, heroOn = true, start = 0, lastNow = 0;
+  const GAP = 40, BAR = (S.segs.length + 1) * GAP, STOP = BAR - 12, BEYOND = BAR + 30, HOMEZ = BAR + 48, ROAD = 7, CAM = 2.4, NEAR = 1;
+  let T = reduce ? STOP : 0, liftAt = 0, flashAt = -1e9, nextFlash = 0, flashes = 0, knockAt = -1e9, barrierBox = null;
+  const knocks = [];
   const pave = show(path).toUpperCase() + ' · ';
   const star = z => {
     const a = Math.random() * Math.PI * 2, r = 3 + Math.random() * 26;
-    return { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.7 - 3, z, c: Math.random() < 0.12 ? '255,92,97' : Math.random() < 0.25 ? '242,194,48' : '241,230,214' };
+    return { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.7 - 3, z, c: Math.random() < 0.12 ? '236,100,38' : Math.random() < 0.25 ? '248,169,31' : '245,237,228' };
   };
   const stars = Array.from({ length: 260 }, () => star(2 + Math.random() * 140));
   const cones = [0, 1, 2, 3].map(() => ({ x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, s: 40, rest: true }));
@@ -227,27 +314,85 @@
   function drawCone(c) {
     const s = c.s;
     dc.save(); dc.translate(c.x, c.y); dc.rotate(c.a);
-    dc.fillStyle = '#1a1112'; dc.fillRect(-s * 0.55, s * 0.38, s * 1.1, s * 0.14);
-    dc.fillStyle = '#ff6a2b';
+    dc.fillStyle = '#14110f'; dc.fillRect(-s * 0.55, s * 0.38, s * 1.1, s * 0.14);
+    dc.fillStyle = '#EC6426';
     dc.beginPath(); dc.moveTo(-s * 0.4, s * 0.4); dc.lineTo(-s * 0.08, -s * 0.5); dc.lineTo(s * 0.08, -s * 0.5); dc.lineTo(s * 0.4, s * 0.4); dc.fill();
-    dc.fillStyle = '#f1e6d6';
+    dc.fillStyle = '#F5EDE4';
     dc.beginPath(); dc.moveTo(-s * 0.29, s * 0.08); dc.lineTo(-s * 0.2, -s * 0.18); dc.lineTo(s * 0.2, -s * 0.18); dc.lineTo(s * 0.29, s * 0.08); dc.fill();
     dc.restore();
+  }
+  // Variable message sign: any text, rendered tiny, then redrawn as amber LED dots.
+  const ledCanvas = document.createElement('canvas'), lctx = ledCanvas.getContext('2d', { willReadFrequently: true }), ledCache = new Map();
+  if (document.fonts) document.fonts.ready.then(() => ledCache.clear());
+  const MSGS = ['ROAD CLOSED', '404', name.toUpperCase().slice(0, 18), 'NEVER BUILT', 'TURN BACK'];
+  function ledCells(msg) {
+    if (ledCache.has(msg)) return ledCache.get(msg);
+    const font = "500 10px 'JetBrains Mono', monospace";
+    lctx.font = font;
+    const w = Math.ceil(lctx.measureText(msg).width) + 2, h = 12;
+    ledCanvas.width = w; ledCanvas.height = h;
+    lctx.font = font; lctx.textBaseline = 'top'; lctx.fillStyle = '#fff'; lctx.fillText(msg, 1, 1);
+    const data = lctx.getImageData(0, 0, w, h).data, cells = [];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (data[(y * w + x) * 4 + 3] > 120) cells.push(x, y);
+    const out = { w, h, cells };
+    ledCache.set(msg, out);
+    return out;
+  }
+  function drawLed(msg, x, y, w, h) {
+    const L = ledCells(msg), pitch = Math.min((w * 0.9) / Math.max(L.w, 40), (h * 0.8) / L.h);
+    const ox = x + (w - L.w * pitch) / 2, oy = y + (h - L.h * pitch) / 2, r = pitch * 0.36;
+    for (const [fill, rad] of [['rgba(248,169,31,.18)', r * 2.4], ['#FFC04D', r]]) {
+      dc.fillStyle = fill;
+      dc.beginPath();
+      for (let i = 0; i < L.cells.length; i += 2) {
+        const cx = ox + (L.cells[i] + 0.5) * pitch, cy = oy + (L.cells[i + 1] + 0.5) * pitch;
+        dc.moveTo(cx + rad, cy); dc.arc(cx, cy, rad, 0, Math.PI * 2);
+      }
+      dc.fill();
+    }
+  }
+  function roadSign(P, x, zf, top, bottom, label, sub) {
+    const [l, t] = P(x - 2.4, top, zf), [r, b] = P(x + 2.4, bottom, zf);
+    dc.fillStyle = '#00666A'; dc.fillRect(l, t, r - l, b - t);
+    dc.strokeStyle = '#fff'; dc.lineWidth = Math.max(1, (b - t) * 0.06);
+    dc.strokeRect(l + (b - t) * 0.1, t + (b - t) * 0.1, r - l - (b - t) * 0.2, (b - t) * 0.8);
+    let fs = (b - t) * (sub ? 0.34 : 0.42);
+    dc.font = `700 ${fs}px 'Epilogue', sans-serif`;
+    const mw = dc.measureText(label).width;
+    if (mw > (r - l) * 0.84) { fs *= (r - l) * 0.84 / mw; dc.font = `700 ${fs}px 'Epilogue', sans-serif`; }
+    dc.fillStyle = '#fff'; dc.fillText(label, (l + r) / 2, t + (b - t) * (sub ? 0.4 : 0.5));
+    if (sub) {
+      let ss = (b - t) * 0.16;
+      dc.font = `${ss.toFixed(1)}px 'JetBrains Mono', monospace`;
+      const sw = dc.measureText(sub).width;
+      if (sw > (r - l) * 0.84) { ss *= (r - l) * 0.84 / sw; dc.font = `${ss.toFixed(1)}px 'JetBrains Mono', monospace`; }
+      dc.fillText(sub, (l + r) / 2, t + (b - t) * 0.74);
+    }
   }
   function driveFrame(now) {
     if (!lastNow) lastNow = start = now;
     const dt = Math.min(0.05, (now - lastNow) / 1000); lastNow = now;
     const prevT = T;
-    if (!reduce) T = STOP * (1 - Math.pow(1 - Math.min(1, (now - start) / 5200), 4));
+    if (liftAt) {
+      const q = reduce ? 1 : Math.min(1, (now - liftAt) / 6000);
+      T = STOP + (BEYOND - STOP) * (q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2);
+    } else if (!reduce) T = STOP * (1 - Math.pow(1 - Math.min(1, (now - start) / 5200), 4));
     const speed = (T - prevT) / Math.max(dt, 0.001) + (reduce ? 0 : 1.2);
-    const f = DH * (wide ? 0.95 : 0.6), vx = DW * (wide ? 0.68 : 0.5), vy = DH * (wide ? 0.42 : 0.74); // phones: road sits below the text
+    // lightning, only once parked: it shows the road going on past the barrier, and someone on it
+    if (!reduce && !liftAt && T > STOP - 0.01) {
+      if (!nextFlash) nextFlash = now + 3500;
+      if (now > nextFlash) { flashAt = now; nextFlash = now + 9000 + Math.random() * 8000; flashes++; sfx.thunder(); }
+    }
+    const flash = Math.max(0, 1 - (now - flashAt) / 700);
+    const f = DH * (wide ? 0.95 : 0.6), vx = DW * (wide ? 0.75 : 0.5), vy = DH * (wide ? 0.42 : 0.74); // phones: road sits below the text
     const P = (x, y, z) => [vx + x / z * f, vy + y / z * f];
     dc.setTransform(DD, 0, 0, DD, 0, 0);
+    dc.textAlign = 'center'; dc.textBaseline = 'middle';
     const sky = dc.createLinearGradient(0, 0, 0, DH);
-    sky.addColorStop(0, '#0b0809'); sky.addColorStop(1, '#170e10');
+    sky.addColorStop(0, '#0b0a09'); sky.addColorStop(1, '#17130f');
     dc.fillStyle = sky; dc.fillRect(0, 0, DW, DH);
     const hg = dc.createRadialGradient(vx, vy, 0, vx, vy, DW * 0.55);
-    hg.addColorStop(0, 'rgba(255,92,97,.25)'); hg.addColorStop(1, 'rgba(255,92,97,0)');
+    hg.addColorStop(0, `rgba(${TINT},.25)`); hg.addColorStop(1, `rgba(${TINT},0)`);
     dc.fillStyle = hg; dc.fillRect(0, 0, DW, DH);
     // hyperspace streaks: long at warp speed, short when parked
     const len = Math.min(16, Math.max(0.15, speed * 0.07));
@@ -258,22 +403,26 @@
       dc.lineWidth = Math.max(0.6, 13 / s.z);
       dc.beginPath(); dc.moveTo(x1, y1); dc.lineTo(x2, y2); dc.stroke();
     }
-    // the road, which stops at the barrier
-    const far = Math.max(NEAR + 0.1, BAR - T + 1.5);
-    const [lnx, lny] = P(-ROAD / 2, CAM, NEAR), [lfx, lfy] = P(-ROAD / 2, CAM, far), [rfx] = P(ROAD / 2, CAM, far), [rnx] = P(ROAD / 2, CAM, NEAR);
-    const rg = dc.createLinearGradient(0, lfy, 0, DH);
-    rg.addColorStop(0, '#1d1416'); rg.addColorStop(1, '#2c1f20');
-    dc.fillStyle = rg;
-    dc.beginPath(); dc.moveTo(lnx, lny); dc.lineTo(lfx, lfy); dc.lineTo(rfx, lfy); dc.lineTo(rnx, lny); dc.closePath(); dc.fill();
-    dc.strokeStyle = 'rgba(241,230,214,.35)'; dc.lineWidth = 2;
+    // the road; it stops at the barrier unless the barrier has lifted
+    const far = liftAt ? 260 : Math.max(NEAR + 0.1, BAR - T + 1.5);
+    const quad = (z0, z1, fill) => {
+      const [a1, a2] = P(-ROAD / 2, CAM, z0), [b1] = P(ROAD / 2, CAM, z0), [c1, c2] = P(-ROAD / 2, CAM, z1), [d1] = P(ROAD / 2, CAM, z1);
+      dc.fillStyle = fill; dc.beginPath(); dc.moveTo(a1, a2); dc.lineTo(c1, c2); dc.lineTo(d1, c2); dc.lineTo(b1, a2); dc.closePath(); dc.fill();
+      return [a1, a2, b1, c1, c2, d1];
+    };
+    const [, lfy] = P(-ROAD / 2, CAM, far), rg = dc.createLinearGradient(0, lfy, 0, DH);
+    rg.addColorStop(0, '#1a1714'); rg.addColorStop(1, '#27221e');
+    const [lnx, lny, rnx, lfx, , rfx] = quad(NEAR, far, rg);
+    dc.strokeStyle = 'rgba(245,237,228,.3)'; dc.lineWidth = 2;
     dc.beginPath(); dc.moveTo(lnx, lny); dc.lineTo(lfx, lfy); dc.moveTo(rnx, lny); dc.lineTo(rfx, lfy); dc.stroke();
+    if (!liftAt && flash > 0) quad(far, 260, `rgba(70,56,60,${(flash * 0.75).toFixed(3)})`); // the road goes on, only in the lightning
     // centre line paved with the typed address, far to near
-    dc.fillStyle = 'rgba(242,194,48,.9)'; dc.textAlign = 'center'; dc.textBaseline = 'middle';
+    dc.fillStyle = 'rgba(248,169,31,.92)';
     for (let k = Math.floor((T + far) / 1.7); k >= Math.ceil((T + 3.4) / 1.7); k--) { // nearer letters are too big to read
       const z = k * 1.7 - T, [x, y] = P(0, CAM, z), size = 1.1 / z * f;
       if (size < 3) continue;
       dc.save(); dc.translate(x, y); dc.scale(1, 0.32);
-      dc.font = `600 ${size.toFixed(1)}px 'IBM Plex Mono', monospace`;
+      dc.font = `500 ${size.toFixed(1)}px 'JetBrains Mono', monospace`;
       dc.fillText(pave[k % pave.length], 0, 0); dc.restore();
     }
     // streetlamps passing by
@@ -281,10 +430,10 @@
       const z = k * 18 - T;
       for (const side of [-1, 1]) {
         const [bx, by] = P(side * (ROAD / 2 + 1.4), CAM, z), [tx, ty] = P(side * (ROAD / 2 + 1.4), CAM - 4.2, z);
-        dc.strokeStyle = 'rgba(241,230,214,.35)'; dc.lineWidth = Math.max(0.5, 0.12 / z * f);
+        dc.strokeStyle = 'rgba(245,237,228,.3)'; dc.lineWidth = Math.max(0.5, 0.12 / z * f);
         dc.beginPath(); dc.moveTo(bx, by); dc.lineTo(tx, ty); dc.stroke();
         const r = Math.max(1, 0.35 / z * f) * 5, lg = dc.createRadialGradient(tx, ty, 0, tx, ty, r);
-        lg.addColorStop(0, 'rgba(255,214,140,.9)'); lg.addColorStop(1, 'rgba(255,214,140,0)');
+        lg.addColorStop(0, 'rgba(255,200,120,.9)'); lg.addColorStop(1, 'rgba(255,200,120,0)');
         dc.fillStyle = lg; dc.fillRect(tx - r, ty - r, r * 2, r * 2);
       }
     }
@@ -292,39 +441,60 @@
     for (let i = S.segs.length - 1; i >= 0; i--) {
       const z = (i + 1) * GAP - T;
       if (z < NEAR + 0.3 || z > far + 5) continue;
-      const sx = (i % 2 ? -1 : 1) * (ROAD / 2 + 2.6);
-      const [l, t] = P(sx - 2.2, CAM - 4.6, z), [r, b] = P(sx + 2.2, CAM - 3, z), [px, py] = P(sx, CAM, z);
+      const sx = (i % 2 ? -1 : 1) * (ROAD / 2 + 2.6), [px, py] = P(sx, CAM, z), [, pb] = P(sx, CAM - 3, z);
       dc.strokeStyle = '#777'; dc.lineWidth = Math.max(1, 0.15 / z * f);
-      dc.beginPath(); dc.moveTo(px, b); dc.lineTo(px, py); dc.stroke();
-      dc.fillStyle = '#1d6b3a'; dc.fillRect(l, t, r - l, b - t);
-      dc.strokeStyle = '#fff'; dc.lineWidth = Math.max(1, (b - t) * 0.06);
-      dc.strokeRect(l + (b - t) * 0.1, t + (b - t) * 0.1, r - l - (b - t) * 0.2, (b - t) * 0.8);
-      const label = S.segs[i].toUpperCase();
-      let fs = (b - t) * 0.42;
-      dc.font = `600 ${fs}px 'IBM Plex Mono', monospace`;
-      const mw = dc.measureText(label).width;
-      if (mw > (r - l) * 0.84) { fs *= (r - l) * 0.84 / mw; dc.font = `600 ${fs}px 'IBM Plex Mono', monospace`; }
-      dc.fillStyle = '#fff'; dc.fillText(label, (l + r) / 2, (t + b) / 2);
+      dc.beginPath(); dc.moveTo(px, pb); dc.lineTo(px, py); dc.stroke();
+      roadSign(P, sx, z, CAM - 4.6, CAM - 3, S.segs[i].toUpperCase());
     }
-    // the barrier where the road ends
-    const zb = BAR - T;
-    if (zb > NEAR) {
-      const [l, t] = P(-ROAD / 2 - 0.5, CAM - 1.6, zb), [r, b] = P(ROAD / 2 + 0.5, CAM - 0.8, zb);
+    // past the barrier: a sign home (seen in lightning, or once the barrier lifts)
+    const zh = HOMEZ - T;
+    if ((liftAt || flash > 0) && zh > NEAR + 0.3) {
+      dc.globalAlpha = liftAt ? 1 : flash;
+      roadSign(P, 0, zh, CAM - 5.2, CAM - 2.6, '↑ HOME', 'every unmade road leads here');
+      dc.globalAlpha = 1;
+    }
+    // the lightning itself, and the figure walking away down the road past the barrier
+    if (!liftAt && flash > 0) {
+      dc.fillStyle = `rgba(235,225,255,${(flash * 0.22).toFixed(3)})`; dc.fillRect(0, 0, DW, DH);
+      const zf = BAR + 6 + flashes * 7 - T;
+      if (zf > NEAR && zf < 200) {
+        const [hx, hy2] = P(0.9, CAM - 1.75, zf), [, fy2] = P(0.9, CAM, zf), u = fy2 - hy2;
+        dc.fillStyle = `rgba(8,5,6,${Math.min(1, flash * 1.6).toFixed(3)})`;
+        dc.beginPath(); dc.arc(hx, hy2 + u * 0.07, u * 0.07, 0, Math.PI * 2); dc.fill();
+        dc.beginPath(); dc.moveTo(hx - u * 0.09, hy2 + u * 0.15); dc.lineTo(hx + u * 0.09, hy2 + u * 0.15); dc.lineTo(hx + u * 0.13, fy2); dc.lineTo(hx - u * 0.13, fy2); dc.fill();
+        const lx2 = hx + u * 0.17, ly2 = hy2 + u * 0.55, gl2 = dc.createRadialGradient(lx2, ly2, 0, lx2, ly2, u * 0.3);
+        gl2.addColorStop(0, `rgba(255,210,120,${flash.toFixed(3)})`); gl2.addColorStop(1, 'rgba(255,210,120,0)');
+        dc.fillStyle = gl2; dc.fillRect(lx2 - u * 0.3, ly2 - u * 0.3, u * 0.6, u * 0.6);
+      }
+    }
+    // the barrier where the road ends: knock four times and it lifts
+    const zb = BAR - T, rise = liftAt ? (reduce ? 1 : Math.min(1, (now - liftAt) / 1200)) : 0;
+    barrierBox = null;
+    if (zb > NEAR && rise < 1) {
+      const X = Math.sin((now - knockAt) / 18) * Math.max(0, 1 - (now - knockAt) / 300) * 0.25, up = rise * 4;
+      dc.globalAlpha = 1 - rise;
+      const [l, t] = P(-ROAD / 2 - 0.5 + X, CAM - 1.6 - up, zb), [r, b] = P(ROAD / 2 + 0.5 + X, CAM - 0.8 - up, zb);
       for (const x of [-ROAD / 2, ROAD / 2]) {
-        const [ax, ay] = P(x, CAM - 1.8, zb), [, by] = P(x, CAM, zb);
-        dc.fillStyle = '#d9cfc2'; dc.fillRect(ax - (r - l) * 0.012, ay, (r - l) * 0.024, by - ay);
+        const [ax, ay] = P(x + X, CAM - 1.8 - up, zb), [, by] = P(x + X, CAM - up, zb);
+        dc.fillStyle = '#cfc6bb'; dc.fillRect(ax - (r - l) * 0.012, ay, (r - l) * 0.024, by - ay);
       }
       dc.save(); dc.beginPath(); dc.rect(l, t, r - l, b - t); dc.clip();
-      dc.fillStyle = '#f1e6d6'; dc.fillRect(l, t, r - l, b - t);
-      dc.fillStyle = '#e0262c';
+      dc.fillStyle = '#F5EDE4'; dc.fillRect(l, t, r - l, b - t);
+      dc.fillStyle = '#EC6426';
       const w = b - t;
       for (let x = l - w * 2; x < r + w; x += w * 1.4) { dc.beginPath(); dc.moveTo(x, b); dc.lineTo(x + w * 0.7, b); dc.lineTo(x + w * 1.4, t); dc.lineTo(x + w * 0.7, t); dc.fill(); }
       dc.restore();
-      const [sl, st] = P(-2.4, CAM - 4.3, zb), [sr, sb] = P(2.4, CAM - 2.1, zb);
-      dc.fillStyle = '#ff5c61'; dc.fillRect(sl, st, sr - sl, sb - st);
-      dc.fillStyle = '#12090c';
-      dc.font = `600 ${((sb - st) * 0.26).toFixed(1)}px 'IBM Plex Mono', monospace`; dc.fillText('ROAD CLOSED', (sl + sr) / 2, st + (sb - st) * 0.3);
-      dc.font = `${((sb - st) * 0.42).toFixed(1)}px 'IM Fell English', serif`; dc.fillText('404', (sl + sr) / 2, st + (sb - st) * 0.7);
+      // the variable message sign on two posts above the barrier
+      const [sl, st] = P(-2.8 + X, CAM - 4.7 - up, zb), [sr, sb] = P(2.8 + X, CAM - 2.3 - up, zb);
+      for (const x of [-2.3, 2.3]) {
+        const [px1, py1] = P(x + X, CAM - 2.3 - up, zb), [, py2] = P(x + X, CAM - up, zb);
+        dc.fillStyle = '#3a3531'; dc.fillRect(px1 - (sr - sl) * 0.008, py1, (sr - sl) * 0.016, py2 - py1);
+      }
+      dc.fillStyle = '#0b0a09'; dc.fillRect(sl, st, sr - sl, sb - st);
+      dc.strokeStyle = '#2f2a26'; dc.lineWidth = Math.max(1, (sr - sl) * 0.012); dc.strokeRect(sl, st, sr - sl, sb - st);
+      drawLed(MSGS[Math.floor(now / 2400) % MSGS.length], sl, st, sr - sl, sb - st);
+      dc.globalAlpha = 1;
+      if (!liftAt) barrierBox = [Math.min(l, sl), st, Math.max(r, sr), b];
     }
     // cones: click one and it flies (object click momentum)
     for (const c of cones) {
@@ -344,24 +514,35 @@
       }
       drawCone(c);
     }
-    if (!kicked && cones[0].s) {
-      dc.fillStyle = 'rgba(241,230,214,.7)'; dc.textAlign = 'center';
-      dc.font = `italic ${Math.round(cones[0].s * 0.38)}px 'IM Fell English', serif`;
-      dc.fillText('(kick us)', (cones[1].x + cones[2].x) / 2, cones[0].y - cones[0].s * 0.95);
-    }
   }
-  function coneAt(e) {
-    const rc = drive.getBoundingClientRect(), px = e.clientX - rc.left, py = e.clientY - rc.top;
-    return [cones.find(c => Math.hypot(px - c.x, py - c.y) < c.s * 0.7), px];
+  function pointIn(e) { const rc = drive.getBoundingClientRect(); return [e.clientX - rc.left, e.clientY - rc.top]; }
+  const coneAt = (px, py) => cones.find(c => Math.hypot(px - c.x, py - c.y) < c.s * 0.7);
+  const onBarrier = (px, py) => barrierBox && px > barrierBox[0] && px < barrierBox[2] && py > barrierBox[1] && py < barrierBox[3];
+  function knock() {
+    if (liftAt) return;
+    const now = performance.now();
+    knockAt = now; sfx.knock();
+    knocks.push(now);
+    while (knocks.length && now - knocks[0] > 3000) knocks.shift();
+    if (knocks.length >= 4) lift();
+  }
+  function lift() {
+    if (liftAt) return;
+    liftAt = performance.now();
+    document.body.classList.add('lifted');
+    sfx.creak();
+    whisper('The barrier lifted. Past it the road goes on, faint as breath, and every unmade road leads home in the end. Look at the sign.', true);
+    if (reduce) driveFrame(performance.now());
   }
   drive.addEventListener('pointerdown', e => {
-    const [c, px] = coneAt(e);
+    const [px, py] = pointIn(e);
+    if (onBarrier(px, py)) { knock(); return; }
+    const c = coneAt(px, py);
     if (!c || reduce) return;
-    kicked = true;
     Object.assign(c, { rest: false, vx: (c.x - px) * 14 + (Math.random() - 0.5) * 600, vy: -900 - Math.random() * 600, va: (Math.random() - 0.5) * 22 });
     sfx.kick();
   });
-  drive.addEventListener('pointermove', e => { drive.style.cursor = coneAt(e)[0] ? 'pointer' : ''; });
+  drive.addEventListener('pointermove', e => { const [px, py] = pointIn(e); drive.style.cursor = coneAt(px, py) || onBarrier(px, py) ? 'pointer' : ''; });
   new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; }).observe(drive);
   new ResizeObserver(() => { sizeDrive(); if (reduce) driveFrame(performance.now()); }).observe(drive);
   if (reduce) document.fonts.ready.then(() => driveFrame(performance.now()));
@@ -417,13 +598,20 @@
   const unit = show(path) + ' · ';
   el('textPath', { href: '#road-path' }, unit.repeat(Math.ceil(240 / unit.length)), el('text', { class: 'paving', dy: 2.5 }));
   const bed = $('road-path'), bedLen = bed.getTotalLength();
+  const track = Array.from({ length: 121 }, (_, i) => bed.getPointAtLength(bedLen * i / 120));
+  // footprints along the road, and they are not yours
+  for (let i = 4, k = 0; i < 117; i += 3, k++) {
+    const a = track[i], b = track[i + 1], ang = Math.atan2(b.y - a.y, b.x - a.x), side = k % 2 ? 1 : -1;
+    const cx = (a.x - Math.sin(ang) * 2.4 * side).toFixed(1), cy = (a.y + Math.cos(ang) * 2.4 * side).toFixed(1);
+    el('ellipse', { cx, cy, rx: 1.5, ry: 0.8, transform: `rotate(${(ang * 180 / Math.PI).toFixed(0)} ${cx} ${cy})`, class: 'step' });
+  }
   for (let i = 1; i < 9; i++) {
     const q = bed.getPointAtLength(bedLen * i / 9);
     el('circle', { cx: q.x.toFixed(1), cy: (q.y - 9).toFixed(1), r: 2.2, class: 'lamp', style: `transition-delay:${i * 90}ms` });
   }
   S.segs.forEach((s, i) => {
     const [x0, y0] = p[i], [x1, y1] = p[i + 1];
-    el('text', { x: (x0 + x1) / 2, y: (y0 + y1) / 2 + (i % 2 ? 18 : -10), class: 'street', 'text-anchor': 'middle' }, s);
+    el('text', { x: (x0 + x1) / 2, y: (y0 + y1) / 2 + (i % 2 ? 18 : -10), class: 'street', 'text-anchor': 'middle' }, s.toUpperCase());
   });
   el('circle', { cx: fx, cy: fy, r: 4, class: 'fork' });
   el('text', { x: fx + 8, y: fy + 18, class: 'ghost' }, 'the fork');
@@ -440,13 +628,13 @@
   el('rect', { width: 86, height: 88, class: 'ct-box' }, '', ct);
   el('rect', { x: 3, y: 3, width: 80, height: 82, class: 'ct-box thin' }, '', ct);
   [['SURVEY OF AN', 15, 'ct-sc'], ['UNMADE ROAD', 25, 'ct-sc'], [`“${S.segs[S.segs.length - 1]}”`, 41, 'ct-name'],
-    [`${S.year} · ${S.name}`, 54, 'ct-small'], ['NEVER BUILT', 66, 'ct-red'], ['1 in. = 404 ft', 78, 'ct-small']]
+    [`${RD.year || S.year} · ${S.name}`, 54, 'ct-small'], ['NEVER BUILT', 66, 'ct-red'], ['1 in. = 404 ft', 78, 'ct-small']]
     .forEach(([t, y, c]) => el('text', { x: 43, y, class: c, 'text-anchor': 'middle' }, t, ct));
   for (let i = 0; i < 4; i++) el('rect', { x: 200 + i * 25, y: 284, width: 25, height: 3, class: i % 2 ? 'scale-b' : 'scale-a' });
   el('text', { x: 200, y: 281, class: 'ct-small' }, '0');
   el('text', { x: 300, y: 281, class: 'ct-small', 'text-anchor': 'end' }, '404 ft');
 
-  // ---------- The road talks ----------
+  // ---------- The road talks (and, with sound on, speaks) ----------
   let typing;
   function whisper(t, quiet) {
     $('whisper').textContent = t;
@@ -458,6 +646,7 @@
       typing = setInterval(() => { c.textContent = t.slice(0, ++i); if (i >= t.length) clearInterval(typing); }, 18);
     }
     if (!quiet) sfx.whisper();
+    speak(t);
   }
   const marks = S.segs.map((s, i) => [(p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2, S.whispers[i]]);
   marks.push([12, hy, 'That green one is real. It goes home. I am a little jealous of it.']);
@@ -468,15 +657,11 @@
     const a = i * Math.PI / 18, r1 = i % 9 ? 41 : 35;
     el('line', { x1: (Math.sin(a) * r1).toFixed(2), y1: (-Math.cos(a) * r1).toFixed(2), x2: (Math.sin(a) * 45).toFixed(2), y2: (-Math.cos(a) * 45).toFixed(2), class: 'dial-tick' }, '', $('dial-ticks'));
   }
-  const bars = Array.from({ length: 12 }, () => $('meter').appendChild(document.createElement('i')));
   let needle = 0, needleTo = 0;
   function instrument() {
     const dist = Math.hypot(lx - end[0], ly - end[1]), near = Math.max(0, 1 - dist / 420);
-    bars.forEach((b, i) => b.classList.toggle('on', i < Math.round(near * bars.length)));
-    $('warmth').textContent = dist < 34 ? 'You are here' : near > 0.8 ? 'Hot' : near > 0.6 ? 'Warm' : near > 0.35 ? 'Cool' : 'Cold';
+    $('progress').style.width = (near * 100).toFixed(1) + '%';
     $('dist').textContent = Math.round(dist * 4.04) + ' ft';
-    $('lat').textContent = (40.4 + (150 - ly) / 500).toFixed(4) + '° N';
-    $('lon').textContent = (4.04 + (lx - 240) / 500).toFixed(4) + '° W';
     $('heard').textContent = heard.size + ' / ' + marks.length;
     needleTo = Math.atan2(hy - ly, 12 - lx) * 180 / Math.PI + 90;
     if (reduce) $('needle').setAttribute('transform', `rotate(${needleTo.toFixed(1)})`);
@@ -486,9 +671,9 @@
     $('needle').setAttribute('transform', `rotate(${(needle + Math.sin(t / 260) * 1.5).toFixed(2)})`);
   });
 
-  // ---------- Effect: liquid lantern reveal through drifting smoke ----------
+  // ---------- Liquid lantern reveal through drifting smoke, and another lantern ahead of yours ----------
   const map = $('map'), svg = map.querySelector('svg'), fog = $('fog'), fc = fog.getContext('2d');
-  let FW = 0, FH = 0, FD = 1, lx = 0, ly = 0, found = false;
+  let FW = 0, FH = 0, FD = 1, lx = 0, ly = 0, found = false, reach = 0, other = 22, otherSeen = false;
   const trail = [];
   const smoke = document.createElement('canvas');
   smoke.width = 640; smoke.height = 400;
@@ -522,10 +707,18 @@
     while (trail.length && now - trail[0].t > 1400) trail.shift();
     if (!reduce) for (const q of trail) blob(q.x * k, q.y * k, R * Math.pow(1 - (now - q.t) / 1400, 0.7), 0.55, t + q.t);
     blob(lx * k, ly * k, R * (1 + 0.04 * Math.sin(t * 3)), 1, t);
+    // the other lantern keeps a little way ahead of you
+    const ahead = Math.min(120, reach + 18);
+    other = reduce || other < reach + 6 ? ahead : other + (ahead - other) * 0.03; // catch up to it and it blinks further on
+    const o = track[Math.round(other)], fl = 0.55 + 0.25 * Math.sin(t * 9) * Math.sin(t * 2.3);
+    blob(o.x * k, o.y * k, R * 0.32, fl, t * 1.3);
     fc.globalCompositeOperation = 'source-over';
     const gl = fc.createRadialGradient(lx * k, ly * k, 0, lx * k, ly * k, R * 1.4);
     gl.addColorStop(0, 'rgba(255,197,107,.16)'); gl.addColorStop(1, 'rgba(255,197,107,0)');
     fc.fillStyle = gl; fc.fillRect(0, 0, FW, FH);
+    const og = fc.createRadialGradient(o.x * k, o.y * k, 0, o.x * k, o.y * k, R * 0.7);
+    og.addColorStop(0, 'rgba(150,190,255,.22)'); og.addColorStop(1, 'rgba(150,190,255,0)');
+    fc.fillStyle = og; fc.fillRect(0, 0, FW, FH);
   }
   new ResizeObserver(() => {
     FD = Math.min(2, devicePixelRatio || 1); FW = map.clientWidth; FH = map.clientHeight;
@@ -538,10 +731,18 @@
     lx = Math.max(0, Math.min(W, x)); ly = Math.max(0, Math.min(H, y));
     const last = trail[trail.length - 1];
     if (!last || Math.hypot(last.x - lx, last.y - ly) > 4) trail.push({ x: lx, y: ly, t: performance.now() });
+    let best = 1e9, bi = 0;
+    track.forEach((q, i) => { const dd = Math.hypot(q.x - lx, q.y - ly); if (dd < best) { best = dd; bi = i; } });
+    if (best < 30 && bi > reach) reach = bi;
     if (reduce && !found && FW) drawFog(performance.now());
+    let said = false;
     marks.forEach(([mx, my, t], i) => {
-      if (!heard.has(i) && Math.hypot(lx - mx, ly - my) < 32) { heard.add(i); whisper(t); }
+      if (!heard.has(i) && Math.hypot(lx - mx, ly - my) < 32) { heard.add(i); whisper(t); said = true; }
     });
+    if (!said && !otherSeen && !found && reach > 34) {
+      otherSeen = true;
+      whisper('There is another lantern ahead of you. It isn’t mine. I don’t know whose it is.');
+    }
     instrument();
     if (!found && Math.hypot(lx - end[0], ly - end[1]) < 34) reveal();
   }
@@ -568,7 +769,7 @@
     fog.style.transformOrigin = `${(lx * k).toFixed(1)}px ${(ly * k).toFixed(1)}px`;
     map.classList.add('found');
     $('lamps').disabled = true;
-    whisper('That’s all of me. The fog went back into the lamp. Thank you for walking me. The green road is real: take it home whenever you like.', true);
+    whisper(`${RD.line} That’s all of me. The fog went back into the lamp. The green road is real: take it home whenever you like.`, true);
     sfx.stamp();
     const n = $('note');
     n.textContent = '';
@@ -579,8 +780,9 @@
     };
     add('div', 'Never built').className = 'stamp-big';
     add('h3', 'Survey Nº ' + S.no);
-    add('p', `The road to “${name}” was surveyed in ${S.year} by ${S.name}, and never built: ${S.reason}.`);
+    add('p', `The road to “${name}” was surveyed in ${RD.year || S.year} by ${S.name}. It was going to lead to ${RD.planned}. It was never built: ${S.reason}.`);
     add('p', 'Please do not wait here. The old road home still runs from the fork: follow the green line, or take the “Take the road home” sign at the top of the page.');
+    add('p', 'Known travellers on this road: you, and one other. The other one left footprints, and did not come back this way.');
     if (entry.n === 2) add('p', 'P.S. You again. The fog keeps a record of footsteps.');
     else if (entry.n > 2) add('p', `P.S. That is ${entry.n} visits now. We may have to name this road after you.`);
     if (atlas.length >= 3) add('p', `Office notice: you have been lost on ${atlas.length} different roads. That is enough to be hired. Welcome aboard, Assistant Night Cartographer.`);
@@ -591,11 +793,11 @@
     add('li', `${new Date().getFullYear()} · you: “Walked all of it. Found the note.”`, log);
     const more = add('p', 'More wrong turns are filed in ');
     add('a', 'the atlas below', more).href = '#atlas';
-    more.append('.');
-    const ps = add('p', 'Psst. Roads like to hear their own names. ');
-    const b = add('button', `Say “${S.key}”`, ps);
-    b.type = 'button'; b.className = 'btn btn-ink'; b.onclick = build;
-    add('span', ' Or just type it on your keyboard, anywhere on this page.', ps);
+    more.append('. The barrier at the top of the page is not as closed as it looks.');
+    const ps = add('p', 'Psst. Roads like to hear their own ');
+    const b = add('button', 'names', ps);
+    b.type = 'button'; b.className = 'hint'; b.onclick = build;
+    ps.append('.');
     setTimeout(() => $('card').classList.add('flipped'), reduce ? 0 : 650);
   }
   $('lamps').onclick = () => moveTo(end[0], end[1]);
@@ -650,11 +852,12 @@
   let typed = '';
   document.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || !/[\p{L}\p{N}]/u.test(e.key)) return;
+    if (e.key === 'k' || e.key === 'K') knock(); // knock knock knock knock
     typed = (typed + e.key.toLowerCase()).slice(-S.key.length);
     if (typed === S.key) { typed = ''; build(); }
   });
 
-  // ---------- Effect: cylinder carousel of other unmade roads, with a hyperspace jump ----------
+  // ---------- Cylinder carousel of other unmade roads, with a hyperspace jump ----------
   const ring = $('ring'), stage = $('stage'), step = 360 / S.atlas.length;
   ring.style.setProperty('--step', step + 'deg');
   let spin = 0, spinTo = 0, vel = 0, dragging = false, lastX = 0, moved = 0, idle = 0;
@@ -671,8 +874,9 @@
     a.draggable = false; // a native link drag would swallow the spin gesture
     const mini = R.pts.map(([x, y], j) => (j ? 'L' : 'M') + (x / 4).toFixed(1) + ' ' + (y / 4).toFixed(1)).join(' ');
     const [ex, ey] = R.pts[R.pts.length - 1];
-    a.innerHTML = `<span class="rc-no">Survey Nº ${R.no}</span><svg viewBox="0 0 120 75" aria-hidden="true"><path d="${mini}"/><text x="${(ex / 4).toFixed(1)}" y="${(ey / 4 + 3).toFixed(1)}">✕</text></svg><span class="rc-name"></span><span class="rc-meta">${R.year} · never built</span><span class="rc-go">Walk this road →</span>`;
+    a.innerHTML = `<span class="rc-no">Survey Nº ${R.no}</span><svg viewBox="0 0 120 75" aria-hidden="true"><path d="${mini}"/><text x="${(ex / 4).toFixed(1)}" y="${(ey / 4 + 3).toFixed(1)}">✕</text></svg><span class="rc-name"></span><span class="rc-meta"></span><span class="rc-go">Walk this road →</span>`;
     a.querySelector('.rc-name').textContent = Roads.segments(road, 60).join(' ');
+    a.querySelector('.rc-meta').textContent = `${R.year} · ${Roads.read(road).district}`;
     a.addEventListener('focus', () => {
       const want = -i * step;
       spinTo = want + Math.round((spinTo - want) / 360) * 360; vel = 0; idle = performance.now() + 4000;
@@ -705,7 +909,7 @@
     ring.style.setProperty('--spin', spin.toFixed(2) + 'deg');
   });
 
-  // ---------- Effect: clip-path reveals as sections scroll in ----------
+  // ---------- Clip-path reveals as sections scroll in ----------
   // Observe the unclipped parent: Chrome counts a target's own clip-path, so a fully clipped element never "intersects".
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
@@ -724,6 +928,10 @@
     if (document.hidden) { left = true; document.title = '…the road is still waiting for you'; }
     else { document.title = title; if (left) whisper('You came back. Roads are very patient.'); }
   });
+
+  // ---------- At four minutes past every hour, the barrier lifts by itself ----------
+  const at04 = () => { if (new Date().getMinutes() === 4) lift(); };
+  at04(); setInterval(at04, 1000);
 })();
 </script>
 </body>

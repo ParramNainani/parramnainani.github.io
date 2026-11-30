@@ -22,6 +22,36 @@ Nine creative-web effects, each one doing a job in the story:
 | Hyperspace jump | Opening a road from the atlas jumps there through a warp tunnel. |
 | Clip-path reveal | Sections wipe in as you scroll. |
 
+### The built roads
+
+- **Front desk (`/`):** the archive is not on display. Its search box asks "Where were you trying to go?" and sends you to that address, so the only way into an unmade road is to go looking for one.
+- **Field guide (`/about/`):** a tutorial on how to get lost, with every secret folded shut as a spoiler.
+- **Register (`/built/`):** the three roads that actually exist, plus an inspection report.
+
+The unmade roads themselves give only cryptic hints ("FOUR KNOCKS, NO DOOR", a dotted word in the note). The field guide has the answers.
+
+### It reads any road
+
+Type any wrong address and the page works out what kind of road it is (`Roads.read` in `roads.js`). Words in the URL are matched against a small lexicon. Years, file extensions, single letters, SHOUTED caps and keyboard mashes are detected too. The result is a district, a destination that was never built, and a note for every part of the address:
+
+| You type | You get |
+|----------|---------|
+| `/wp-admin/login.php` | the Gatehouse Quarter: "a door that only opens from the other side"; *a toll house that runs on PHP, closed since 2009* |
+| `/asdf` | Keyboard Heath: "A cat surveyed me. The cat was very confident." |
+| `/this-does-not-exist` | the Paradox Sorting Office |
+| `/ghost`, `/after-dark` | the Night Parish |
+| `/blog/2019/...` | the Library of Unwritten Posts, surveyed 2019 |
+
+The "File 404-A" section decodes these notes out of scrambled glyphs as you scroll to it, and each district tints the horizon a different colour.
+
+### The mysteries
+
+- **Another lantern** walks the map a little way ahead of you, blinks further on if you catch up, and leaves footprints that aren't yours.
+- **Lightning** every so often shows that the road goes on past the barrier, with a figure holding a lantern walking away down it, a little further each time.
+- **Knock four times** on the barrier (click it, or press K) and it lifts. Past it the road goes on to a sign: HOME, "every unmade road leads here". It also lifts by itself at four minutes past every hour.
+- **The road knows how you came**: typed by hand (and at what time), from another road, or from another website. Nothing leaves the browser.
+- **With sound on, the road speaks** its lines aloud, using the most natural voice the browser offers (neural "Natural" voices on Edge and Windows, Google voices in Chrome), through the Web Speech API.
+
 The map itself is an antique survey: contour hills, a river, woods, a compass rose, a title cartouche and a scale bar, all generated from the URL. Next to it sits a field instrument: a compass that points home (not north), a warmer/colder meter and live coordinates.
 
 - **You summon the road:** the headline names the road you typed ("The road to “after dark” was never built"), and a counter shows how long it has existed. It lasts until you close the tab.
@@ -34,7 +64,7 @@ The map itself is an antique survey: contour hills, a river, woods, a compass ro
 - **It knows the way back:** words in the broken URL are compared with the real pages (edit distance), so `/abut` offers "Did you mean /about/?".
 - **The fog remembers:** come back to the same wrong URL and the note says so. The ✦ Compass in the footer lists every wrong road this browser has been lost on. It's stored in `localStorage` only and never sent anywhere.
 - **Three languages:** the "this page doesn't exist, the way home is above" message is also given in Hindi and Spanish.
-- **Sound, with a mute:** wind, whispers, kicks and a warp sweep, all made with Web Audio. It's silent until you press the button.
+- **Sound, with a mute:** wind, whispers, kicks, thunder and a warp sweep, all made with Web Audio. Sound is on by default, but the page starts silent: nothing plays until the visitor's first click, tap or key press, which browsers require anyway. The Sound button mutes it, and the choice is remembered.
 - **Accessible:** text, the road-sign escape links and the explanation come first. The map is keyboard-operable, the road's lines and the note are announced through `aria-live` regions, there's a "light every lamp" skip button, carousel cards rotate to the front when focused, and it works at 360px. With `prefers-reduced-motion` the flythrough, smoke drift, trail, genie, flip, dust and warp are all turned off.
 
 ## Stack
@@ -78,6 +108,6 @@ curl -I https://YOUR-SITE/                 # HTTP/2 200
 ## AI disclosure and credits
 
 - **Claude (Anthropic), via Claude Code:** helped with the concept and wrote the code (map generation, page, styles, dev server, tests) with the author.
-- **Fonts:** IM Fell English and IBM Plex Mono, both from Google Fonts under the SIL Open Font License.
+- **Fonts:** Epilogue, Plus Jakarta Sans and JetBrains Mono, all from Google Fonts under the SIL Open Font License.
 - **Other assets:** none. No images, audio files or third-party libraries. All sounds are generated in the browser.
 - **Inspiration:** the effect list from a "10 website effects" roundup reel (Lando Norris, Lusion, igloo.inc, Shopify Editions and others). All code here is original.
