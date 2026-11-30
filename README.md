@@ -63,7 +63,8 @@ The map itself is an antique survey: contour hills, a river, woods, a compass ro
 - **Seeded map:** the URL is hashed (FNV-1a) into a random seed (mulberry32), which sets the road shape, landmarks, survey number, year, surveyor, whispers, a fictional visitor log and the signposts.
 - **It knows the way back:** words in the broken URL are compared with the real pages (edit distance), so `/abut` offers "Did you mean /about/?".
 - **The fog remembers:** come back to the same wrong URL and the note says so. The ✦ Compass in the footer lists every wrong road this browser has been lost on. It's stored in `localStorage` only and never sent anywhere.
-- **Three languages:** the "this page doesn't exist, the way home is above" message is also given in Hindi and Spanish.
+- **Three languages:** an EN / हिं / ES switch translates the headline, the explanation and the buttons. It picks Hindi or Spanish automatically if the browser is set to them, and remembers the choice.
+- **Try another address:** a box under the buttons sends you straight to any other address, which is handy for testing a second wrong URL.
 - **Sound, with a mute:** wind, whispers, kicks, thunder and a warp sweep, all made with Web Audio. Sound is on by default, but the page starts silent: nothing plays until the visitor's first click, tap or key press, which browsers require anyway. The Sound button mutes it, and the choice is remembered.
 - **Accessible:** text, the road-sign escape links and the explanation come first. The map is keyboard-operable, the road's lines and the note are announced through `aria-live` regions, there's a "light every lamp" skip button, carousel cards rotate to the front when focused, and it works at 360px. With `prefers-reduced-motion` the flythrough, smoke drift, trail, genie, flip, dust and warp are all turned off.
 

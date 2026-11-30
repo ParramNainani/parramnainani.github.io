@@ -30,14 +30,22 @@
     <canvas id="drive" class="drive" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <p class="meta"><span>Error 404</span><span id="district">the Unmapped Districts</span><span>Survey <span data-no>—</span></span></p>
-      <h1 class="display"><span>The road to</span> <em id="headline">this address</em> <span>was never built.</span></h1>
-      <p class="hero-lede">No page lives at <code id="path">this address</code>. It may have been mistyped, moved, or only ever planned. Nothing is wrong on your side.</p>
+      <h1 class="display"><span data-t="pre">The road to</span> <em id="headline">this address</em> <span data-t="post">was never built.</span></h1>
+      <p class="hero-lede"><span data-t="l1">No page lives at</span> <code id="path">this address</code><span data-t="l2">. It may have been mistyped, moved, or only ever planned. Nothing is wrong on your side.</span></p>
       <nav class="actions" id="ways-out" aria-label="Ways out">
-        <a class="sign" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Take the road home</b><small>Always open</small></span></a>
+        <a class="sign" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b data-t="home">Take the road home</b><small data-t="open">Always open</small></span></a>
         <a class="btn-ghost" id="guess" href="/" hidden><span id="guess-text">Did you mean …?</span></a>
-        <button class="btn-ghost" id="back" type="button" hidden>Go back</button>
+        <button class="btn-ghost" id="back" type="button" hidden><span data-t="back">Go back</span></button>
       </nav>
-      <p class="hero-foot"><span>You summoned this road by typing it. It has existed for <span id="age">0 seconds</span> and was going to lead to <span id="planned">somewhere</span>.</span><span lang="hi">यह पेज मौजूद नहीं है। घर का रास्ता ऊपर है।</span><span lang="es">Esta página no existe. El camino a casa está arriba.</span></p>
+      <form class="retry" id="retry" role="search" aria-label="Try another address">
+        <span class="retry-slash" aria-hidden="true">/</span>
+        <input id="retry-q" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="try another address" aria-label="Try another address">
+        <button class="retry-go" type="submit" data-t="go">Go</button>
+      </form>
+      <div class="hero-foot">
+        <p>You summoned this road by typing it. It has existed for <span id="age">0 seconds</span> and was going to lead to <span id="planned">somewhere</span>.</p>
+        <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="hi" aria-pressed="false" lang="hi">हिं</button><button type="button" data-lang="es" aria-pressed="false" lang="es">ES</button></div>
+      </div>
     </div>
   </section>
 
@@ -164,6 +172,33 @@
   const g = Roads.guess(path);
   if (g) { $('guess').href = g; $('guess-text').textContent = 'Did you mean ' + g + '?'; $('guess').hidden = false; }
   if (history.length > 1) { $('back').hidden = false; $('back').onclick = () => history.back(); }
+  $('retry').addEventListener('submit', e => {
+    e.preventDefault();
+    const q = $('retry-q').value.trim().replace(/\s*\/\s*/g, '/').replace(/^\/+/, '').replace(/\s+/g, '-');
+    if (q) location.href = '/' + q.split('/').map(encodeURIComponent).join('/');
+  });
+
+  // ---------- Lost in three languages ----------
+  const I18N = {
+    en: { pre: 'The road to', post: 'was never built.', l1: 'No page lives at', l2: '. It may have been mistyped, moved, or only ever planned. Nothing is wrong on your side.',
+      home: 'Take the road home', open: 'Always open', back: 'Go back', go: 'Go', ph: 'try another address' },
+    hi: { pre: '', post: 'तक जाने वाली सड़क कभी बनी ही नहीं।', l1: 'इस पते पर कोई पेज नहीं है:', l2: '। हो सकता है यह गलत टाइप हुआ हो, कहीं और चला गया हो, या बस कभी बना ही न हो। आपकी ओर से कुछ भी गलत नहीं है।',
+      home: 'घर का रास्ता', open: 'हमेशा खुला', back: 'पीछे जाएँ', go: 'चलें', ph: 'कोई और पता आज़माएँ' },
+    es: { pre: 'El camino a', post: 'nunca se construyó.', l1: 'No hay ninguna página en', l2: '. Puede que esté mal escrita, que se haya movido o que solo se planeara. No has hecho nada mal.',
+      home: 'Volver a casa', open: 'Siempre abierto', back: 'Volver atrás', go: 'Ir', ph: 'prueba otra dirección' },
+  };
+  function setLang(l) {
+    const t = I18N[l];
+    document.querySelectorAll('[data-t]').forEach(n => { n.textContent = t[n.dataset.t]; });
+    $('retry-q').placeholder = t.ph;
+    document.querySelector('.hero-inner').lang = l; // screen readers switch voice too
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    try { localStorage.setItem('unmade-lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('[data-lang]').forEach(b => { b.onclick = () => setLang(b.dataset.lang); });
+  let lang = 'en';
+  try { lang = localStorage.getItem('unmade-lang') || (navigator.language || 'en').slice(0, 2); } catch (e) {}
+  setLang(I18N[lang] ? lang : 'en');
 
   // ---------- Local memory of lost roads (never leaves the browser) ----------
   let atlas = [];
@@ -304,12 +339,61 @@
   };
   const stars = Array.from({ length: 260 }, () => star(2 + Math.random() * 140));
   const cones = [0, 1, 2, 3].map(() => ({ x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, s: 40, rest: true }));
+  const rain = Array.from({ length: 150 }, () => ({ x: Math.random() * 1.1, y: Math.random(), s: 0.6 + Math.random() * 0.8 }));
+  const view = () => ({ f: DH * (wide ? 0.95 : 0.6), vx: DW * (wide ? 0.75 : 0.5), vy: DH * (wide ? 0.42 : 0.74) }); // phones: road sits below the text
+  // The still parts of the night (sky, moon, treelines, fog) are painted once per resize, not every frame.
+  const bg = document.createElement('canvas'), bgc = bg.getContext('2d');
+  function paintBackdrop() {
+    const { vx, vy } = view(), rnd = Roads.rng(S.no + 404), c = bgc;
+    bg.width = DW * DD; bg.height = DH * DD;
+    c.setTransform(DD, 0, 0, DD, 0, 0);
+    let gr = c.createLinearGradient(0, 0, 0, vy);
+    gr.addColorStop(0, '#05060a'); gr.addColorStop(1, '#17130f');
+    c.fillStyle = gr; c.fillRect(0, 0, DW, vy + 1);
+    c.fillStyle = '#0c0b09'; c.fillRect(0, vy, DW, DH - vy);
+    for (let i = 0; i < 160; i++) {
+      const sz = rnd() < 0.08 ? 1.4 : 0.8;
+      c.fillStyle = `rgba(245,237,228,${(0.12 + rnd() * 0.5).toFixed(2)})`;
+      c.fillRect(rnd() * DW, rnd() * vy * 0.85, sz, sz);
+    }
+    // the moon, behind thin cloud
+    const mx = wide ? Math.min(DW - 90, vx + DW * 0.12) : DW * 0.8, my = Math.max(80, vy * (wide ? 0.32 : 0.16)), mr = Math.max(16, Math.min(38, DW * 0.026));
+    gr = c.createRadialGradient(mx, my, mr, mx, my, mr * 8);
+    gr.addColorStop(0, 'rgba(245,237,228,.16)'); gr.addColorStop(1, 'rgba(245,237,228,0)');
+    c.fillStyle = gr; c.fillRect(mx - mr * 8, my - mr * 8, mr * 16, mr * 16);
+    gr = c.createRadialGradient(mx - mr * 0.35, my - mr * 0.35, mr * 0.1, mx, my, mr);
+    gr.addColorStop(0, '#FBF6EC'); gr.addColorStop(1, '#D9CCB6');
+    c.fillStyle = gr; c.beginPath(); c.arc(mx, my, mr, 0, Math.PI * 2); c.fill();
+    c.fillStyle = 'rgba(160,145,125,.35)';
+    for (const [dx, dy, rr] of [[-0.3, -0.2, 0.18], [0.25, 0.15, 0.13], [0.05, 0.4, 0.1], [-0.1, 0.1, 0.07]]) { c.beginPath(); c.arc(mx + dx * mr, my + dy * mr, rr * mr, 0, Math.PI * 2); c.fill(); }
+    c.fillStyle = 'rgba(8,8,10,.6)';
+    c.beginPath(); c.ellipse(mx - mr * 0.4, my + mr * 0.55, mr * 2.6, mr * 0.28, -0.08, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.ellipse(mx + mr * 1.2, my + mr * 0.9, mr * 2.2, mr * 0.2, 0.05, 0, Math.PI * 2); c.fill();
+    // the district's colour on the horizon
+    gr = c.createRadialGradient(vx, vy, 0, vx, vy, DW * 0.55);
+    gr.addColorStop(0, `rgba(${TINT},.22)`); gr.addColorStop(1, `rgba(${TINT},0)`);
+    c.fillStyle = gr; c.fillRect(0, 0, DW, DH);
+    // two treelines, the nearer one darker; low where the road disappears
+    for (const [hgt, col, seed] of [[0.05, '#12100D', 1.7], [0.085, '#090807', 4.1]]) {
+      c.fillStyle = col; c.beginPath(); c.moveTo(0, vy + 1);
+      for (let x = 0; x <= DW + 4; x += 3) {
+        const spread = 0.25 + Math.min(1, Math.abs(x - vx) / (DW * 0.5)) * 1.2;
+        const n = 0.55 + 0.25 * Math.sin(x * 0.013 + seed) + 0.12 * Math.sin(x * 0.041 + seed * 2) + 0.18 * Math.abs(Math.sin(x * 0.11 + seed * 3));
+        c.lineTo(x, vy + 1 - DH * hgt * n * spread);
+      }
+      c.lineTo(DW, vy + 1); c.closePath(); c.fill();
+    }
+    gr = c.createLinearGradient(0, vy - DH * 0.07, 0, vy + DH * 0.06);
+    gr.addColorStop(0, 'rgba(170,160,145,0)'); gr.addColorStop(0.55, 'rgba(170,160,145,.12)'); gr.addColorStop(1, 'rgba(170,160,145,0)');
+    c.fillStyle = gr; c.fillRect(0, vy - DH * 0.07, DW, DH * 0.13);
+  }
   function sizeDrive() {
     DD = Math.min(2, devicePixelRatio || 1);
     DW = drive.clientWidth; DH = drive.clientHeight; wide = DW > 760;
     drive.width = DW * DD; drive.height = DH * DD;
     const s = Math.max(28, Math.min(50, DW * 0.035)), base = DW * (wide ? 0.72 : 0.6);
     cones.forEach((c, i) => Object.assign(c, { s, x: base + (i - 1.5) * s * 1.45, y: DH - 10 - s * 0.5, vx: 0, vy: 0, a: 0, va: 0, rest: true }));
+    if (DW && DH) paintBackdrop();
   }
   function drawCone(c) {
     const s = c.s;
@@ -384,22 +468,17 @@
       if (now > nextFlash) { flashAt = now; nextFlash = now + 9000 + Math.random() * 8000; flashes++; sfx.thunder(); }
     }
     const flash = Math.max(0, 1 - (now - flashAt) / 700);
-    const f = DH * (wide ? 0.95 : 0.6), vx = DW * (wide ? 0.75 : 0.5), vy = DH * (wide ? 0.42 : 0.74); // phones: road sits below the text
+    const { f, vx, vy } = view();
     const P = (x, y, z) => [vx + x / z * f, vy + y / z * f];
     dc.setTransform(DD, 0, 0, DD, 0, 0);
     dc.textAlign = 'center'; dc.textBaseline = 'middle';
-    const sky = dc.createLinearGradient(0, 0, 0, DH);
-    sky.addColorStop(0, '#0b0a09'); sky.addColorStop(1, '#17130f');
-    dc.fillStyle = sky; dc.fillRect(0, 0, DW, DH);
-    const hg = dc.createRadialGradient(vx, vy, 0, vx, vy, DW * 0.55);
-    hg.addColorStop(0, `rgba(${TINT},.25)`); hg.addColorStop(1, `rgba(${TINT},0)`);
-    dc.fillStyle = hg; dc.fillRect(0, 0, DW, DH);
-    // hyperspace streaks: long at warp speed, short when parked
-    const len = Math.min(16, Math.max(0.15, speed * 0.07));
+    dc.drawImage(bg, 0, 0, DW, DH);
+    // hyperspace streaks: long at warp speed, almost gone once parked
+    const len = Math.min(16, Math.max(0.15, speed * 0.07)), vis = Math.min(1, 0.12 + speed / 40);
     for (const s of stars) {
       if (!reduce) { s.z -= speed * dt; if (s.z < NEAR) Object.assign(s, star(140 + Math.random() * 20)); }
       const [x1, y1] = P(s.x, s.y, s.z), [x2, y2] = P(s.x, s.y, s.z + len);
-      dc.strokeStyle = `rgba(${s.c},${(Math.min(1, 25 / s.z) * 0.8).toFixed(3)})`;
+      dc.strokeStyle = `rgba(${s.c},${(Math.min(1, 25 / s.z) * 0.8 * vis).toFixed(3)})`;
       dc.lineWidth = Math.max(0.6, 13 / s.z);
       dc.beginPath(); dc.moveTo(x1, y1); dc.lineTo(x2, y2); dc.stroke();
     }
@@ -429,12 +508,27 @@
     for (let k = Math.ceil((T + NEAR) / 18); k * 18 - T < far; k++) {
       const z = k * 18 - T;
       for (const side of [-1, 1]) {
-        const [bx, by] = P(side * (ROAD / 2 + 1.4), CAM, z), [tx, ty] = P(side * (ROAD / 2 + 1.4), CAM - 4.2, z);
-        dc.strokeStyle = 'rgba(245,237,228,.3)'; dc.lineWidth = Math.max(0.5, 0.12 / z * f);
-        dc.beginPath(); dc.moveTo(bx, by); dc.lineTo(tx, ty); dc.stroke();
-        const r = Math.max(1, 0.35 / z * f) * 5, lg = dc.createRadialGradient(tx, ty, 0, tx, ty, r);
+        const edge = side * (ROAD / 2 + 0.3);
+        const [bx, by] = P(side * (ROAD / 2 + 1.4), CAM, z), [tx, ty] = P(side * (ROAD / 2 + 1.4), CAM - 4.2, z), [hx] = P(edge, CAM - 4.2, z);
+        dc.strokeStyle = 'rgba(245,237,228,.28)'; dc.lineWidth = Math.max(0.5, 0.12 / z * f);
+        dc.beginPath(); dc.moveTo(bx, by); dc.lineTo(tx, ty); dc.lineTo(hx, ty); dc.stroke();
+        // a cone of light to the road, the pool where it lands, and its reflection on wet asphalt
+        const [g1x, gy] = P(edge - 1.6, CAM, z), [g2x] = P(edge + 1.6, CAM, z), [pcx] = P(edge, CAM, z);
+        let lit = dc.createLinearGradient(0, ty, 0, gy);
+        lit.addColorStop(0, 'rgba(255,200,120,.16)'); lit.addColorStop(1, 'rgba(255,200,120,0)');
+        dc.fillStyle = lit; dc.beginPath(); dc.moveTo(hx, ty); dc.lineTo(g1x, gy); dc.lineTo(g2x, gy); dc.closePath(); dc.fill();
+        const pr = 2.4 / z * f;
+        dc.save(); dc.translate(pcx, gy); dc.scale(1, 0.22);
+        lit = dc.createRadialGradient(0, 0, 0, 0, 0, pr);
+        lit.addColorStop(0, 'rgba(255,190,110,.22)'); lit.addColorStop(1, 'rgba(255,190,110,0)');
+        dc.fillStyle = lit; dc.fillRect(-pr, -pr, pr * 2, pr * 2); dc.restore();
+        const rw = Math.max(1, 0.18 / z * f), rh = Math.min(DH * 0.3, 1.6 / z * f);
+        lit = dc.createLinearGradient(0, gy, 0, gy + rh);
+        lit.addColorStop(0, 'rgba(255,200,120,.22)'); lit.addColorStop(1, 'rgba(255,200,120,0)');
+        dc.fillStyle = lit; dc.fillRect(pcx - rw / 2, gy, rw, rh);
+        const r = Math.max(1, 0.35 / z * f) * 5, lg = dc.createRadialGradient(hx, ty, 0, hx, ty, r);
         lg.addColorStop(0, 'rgba(255,200,120,.9)'); lg.addColorStop(1, 'rgba(255,200,120,0)');
-        dc.fillStyle = lg; dc.fillRect(tx - r, ty - r, r * 2, r * 2);
+        dc.fillStyle = lg; dc.fillRect(hx - r, ty - r, r * 2, r * 2);
       }
     }
     // a green road sign for each part of the address
@@ -495,6 +589,24 @@
       drawLed(MSGS[Math.floor(now / 2400) % MSGS.length], sl, st, sr - sl, sb - st);
       dc.globalAlpha = 1;
       if (!liftAt) barrierBox = [Math.min(l, sl), st, Math.max(r, sr), b];
+    }
+    // the sign's glow on the wet road, then fine rain in front of everything
+    if (zb > NEAR && rise < 1) {
+      const zr = Math.max(NEAR + 0.2, zb - 2), [rx, ry] = P(0, CAM, zr), rr = 3.2 / zr * f;
+      dc.save(); dc.translate(rx, ry); dc.scale(1, 0.18);
+      const glow = dc.createRadialGradient(0, 0, 0, 0, 0, rr);
+      glow.addColorStop(0, `rgba(248,169,31,${(0.16 * (1 - rise)).toFixed(3)})`); glow.addColorStop(1, 'rgba(248,169,31,0)');
+      dc.fillStyle = glow; dc.fillRect(-rr, -rr, rr * 2, rr * 2); dc.restore();
+    }
+    if (!reduce) {
+      dc.strokeStyle = 'rgba(200,210,225,.11)'; dc.lineWidth = 1; dc.beginPath();
+      for (const d of rain) {
+        d.y += dt * 1.2 * d.s; d.x -= dt * 0.1 * d.s;
+        if (d.y > 1) { d.y -= 1; d.x = Math.random() * 1.1; }
+        const x = d.x * DW, y = d.y * DH;
+        dc.moveTo(x, y); dc.lineTo(x - 2.5 * d.s, y + 13 * d.s);
+      }
+      dc.stroke();
     }
     // cones: click one and it flies (object click momentum)
     for (const c of cones) {
@@ -851,6 +963,7 @@
   }
   let typed = '';
   document.addEventListener('keydown', e => {
+    if (e.target.closest('input, textarea')) return; // typing an address is not knocking
     if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1 || !/[\p{L}\p{N}]/u.test(e.key)) return;
     if (e.key === 'k' || e.key === 'K') knock(); // knock knock knock knock
     typed = (typed + e.key.toLowerCase()).slice(-S.key.length);
