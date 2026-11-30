@@ -4,92 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0a0b">
 <title>404 · This road was never built · Office of Unmade Roads</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%95%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
 <!-- Absolute paths: this page is served at any depth, e.g. /a/b/c. -->
-<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body>
+<a class="skip" href="#ways-out">Skip to the way home</a>
+<div class="tape" aria-hidden="true"><div class="tape-track" data-tape></div></div>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-x" aria-hidden="true">✕</span> Office of Unmade Roads</a>
+  <span class="live" aria-hidden="true"><i></i> Night shift · <span id="clock">--:--:--</span></span>
+  <button class="sound" id="sound" type="button" aria-pressed="false">Sound: off</button>
+</header>
+
 <main>
-  <p class="bureau">Office of Unmade Roads · Survey desk</p>
-  <h1><span class="code">404</span> <span id="headline">This road was never built.</span></h1>
-  <p class="lede">You followed <code id="path">this address</code>, but no page lives there. It may have been mistyped, moved, or only ever planned. Nothing is wrong on your side.</p>
-  <p class="summon">By typing it, though, you summoned the road. It has existed for <span id="age">0 seconds</span>, it will last until you close this tab, and it would very much like to be walked once.</p>
-
-  <nav class="escape" aria-label="Ways out">
-    <a class="btn primary" href="/">Take the road home</a>
-    <a class="btn" id="guess" href="/" hidden>Did you mean …?</a>
-    <button class="btn" id="back" type="button" hidden>Go back</button>
-  </nav>
-  <p class="tri"><span lang="hi">यह पेज मौजूद नहीं है। घर का रास्ता ऊपर है।</span> · <span lang="es">Esta página no existe. El camino a casa está arriba.</span></p>
-
-  <section class="desk" aria-labelledby="map-title">
-    <h2 id="map-title">The survey map for this address</h2>
-    <p id="map-help" class="help">Every wrong address has its own map, and this one is fogged over. Move the lantern (drag, or select the map and use the arrow keys) and follow the road, which is paved with the address you typed, to where it ends.</p>
-    <div id="map" class="map" tabindex="0" role="group" aria-labelledby="map-title" aria-describedby="map-help">
-      <svg viewBox="0 0 400 280" aria-hidden="true" focusable="false">
-        <defs>
-          <radialGradient id="hole-g"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
-          <mask id="fog-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="280">
-            <rect width="400" height="280" fill="#fff"/>
-            <circle id="hole" r="54" fill="url(#hole-g)"/>
-          </mask>
-          <radialGradient id="glow-g"><stop offset="0" stop-color="#ffc56b" stop-opacity=".3"/><stop offset="1" stop-color="#ffc56b" stop-opacity="0"/></radialGradient>
-          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#bfa97f" stroke-width=".5"/></pattern>
-        </defs>
-        <rect width="400" height="280" fill="#e8d8b4"/>
-        <rect width="400" height="280" fill="url(#grid)"/>
-        <g id="ink"></g>
-        <rect id="fog" class="fog" width="400" height="280" fill="#0f0b09" mask="url(#fog-mask)"/>
-        <circle id="glow" class="glow" r="58" fill="url(#glow-g)"/>
-      </svg>
+  <section class="hero">
+    <canvas id="drive" class="drive" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <p class="kicker"><i></i> HTTP 404 · Page not found · Survey Nº <span data-no>—</span></p>
+      <h1><span class="h1-small">The road to</span> <span class="h1-name" id="headline">this address</span> <span class="h1-small">was never built.</span></h1>
+      <p class="lede">You followed <code id="path">this address</code>, but no page lives there. It may have been mistyped, moved, or only ever planned. Nothing is wrong on your side.</p>
+      <p class="summon">By typing it, though, you summoned the road. It has existed for <span id="age">0 seconds</span>, it will last until you close this tab, and it would very much like to be walked once.</p>
+      <nav class="signs" id="ways-out" aria-label="Ways out">
+        <a class="sign sign-home" href="/"><span class="sign-arrow" aria-hidden="true">←</span><span><b>Take the road home</b><small>Always open · 0.404 km</small></span></a>
+        <a class="sign sign-guess" id="guess" href="/" hidden><span class="sign-arrow" aria-hidden="true">?</span><span><b id="guess-text">Did you mean …?</b><small>A road that exists</small></span></a>
+        <button class="sign sign-back" id="back" type="button" hidden><span class="sign-arrow" aria-hidden="true">↩</span><span><b>Go back</b><small>U-turn permitted</small></span></button>
+      </nav>
+      <p class="tri"><span lang="hi">यह पेज मौजूद नहीं है। घर का रास्ता ऊपर है।</span> <span aria-hidden="true">·</span> <span lang="es">Esta página no existe. El camino a casa está arriba.</span></p>
     </div>
-    <p id="whisper" class="whisper" aria-live="polite">The road is quiet. Walk it with the lantern: it talks when it is walked.</p>
-    <div class="tools">
-      <button class="btn small" id="lamps" type="button">Skip the search: light every lamp</button>
-      <button class="btn small" id="sound" type="button" aria-pressed="false">Sound: off</button>
+  </section>
+
+  <section class="survey" id="survey" aria-labelledby="map-title">
+    <header class="survey-head reveal">
+      <p class="label">Exhibit A · survey map, recovered from the fog</p>
+      <h2 id="map-title">Walk the road that isn’t there</h2>
+      <p id="map-help" class="help">The map is fogged over. Move the lantern (drag, or select the map and use the arrow keys) along the road, which is paved with the address you typed, to the red ✕ where it ends. The road talks as you walk it.</p>
+    </header>
+    <div class="survey-grid">
+      <div class="map reveal-circle" id="map" tabindex="0" role="group" aria-labelledby="map-title" aria-describedby="map-help">
+        <svg viewBox="0 0 480 300" aria-hidden="true" focusable="false"><g id="ink"></g></svg>
+        <canvas id="fog" class="fog" aria-hidden="true"></canvas>
+        <canvas id="dust" class="dust" aria-hidden="true"></canvas>
+      </div>
+      <aside class="instrument reveal" aria-hidden="true">
+        <p class="label">Field instrument Nº 404</p>
+        <div>
+          <svg class="dial" viewBox="-50 -50 100 100">
+            <circle r="47" class="dial-face"/>
+            <g id="dial-ticks"></g>
+            <g id="needle"><path d="M0 -36 L5 0 L-5 0 Z" class="needle-a"/><path d="M0 30 L4 0 L-4 0 Z" class="needle-b"/></g>
+            <circle r="3.5" class="dial-pin"/>
+          </svg>
+          <p class="dial-cap">Compass · points home, not north</p>
+        </div>
+        <div>
+          <p class="label">Road’s end</p>
+          <div class="meter" id="meter"></div>
+          <p class="reading" id="warmth">Cold</p>
+        </div>
+        <dl class="readout">
+          <div><dt>Lat</dt><dd id="lat">—</dd></div>
+          <div><dt>Lon</dt><dd id="lon">—</dd></div>
+          <div><dt>To the ✕</dt><dd id="dist">—</dd></div>
+          <div><dt>Whispers</dt><dd id="heard">0</dd></div>
+        </dl>
+      </aside>
     </div>
-    <article id="note" class="note" aria-live="polite">
-      <p>The cartographer’s note is still out there in the fog, where the road ends.</p>
-    </article>
+    <div class="caption" aria-hidden="true"><span class="caption-who">The road says</span><p id="caption">…the road is quiet. Walk it with the lantern.</p></div>
+    <p class="sr-only" id="whisper" aria-live="polite"></p>
+    <div class="tools"><button class="btn" id="lamps" type="button">Skip the search: light every lamp</button></div>
+    <div class="card" id="card">
+      <div class="card-inner">
+        <div class="card-face card-front" aria-hidden="true">
+          <p class="label">Sealed survey · Nº <span data-no>—</span></p>
+          <p class="seal">✕</p>
+          <p class="card-msg">Found at the end of the road.<br>It opens when someone gets there.</p>
+        </div>
+        <article class="card-face card-back note" id="note" aria-live="polite">
+          <p>The cartographer’s note is still out there in the fog, where the road ends.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="atlas" id="atlas" aria-labelledby="atlas-title">
+    <header class="reveal">
+      <p class="label">The atlas of wrong turns</p>
+      <h2 id="atlas-title">Other roads that were never built</h2>
+      <p class="help">Spin the atlas (drag it, or use the buttons). Every card is another wrong address, and each one is a real 404 with its own map. The road home is on every one.</p>
+    </header>
+    <div class="stage" id="stage"><ul class="ring" id="ring"></ul></div>
+    <div class="ring-controls">
+      <button class="btn" id="prev" type="button">← Previous road</button>
+      <button class="btn" id="next" type="button">Next road →</button>
+    </div>
   </section>
 </main>
 
+<div class="tape" aria-hidden="true"><div class="tape-track" data-tape></div></div>
 <footer>
   <details>
     <summary>✦ Compass</summary>
     <p>Roads you have been lost on, remembered only by this browser:</p>
-    <ol id="atlas"></ol>
+    <ol id="atlas-list"></ol>
   </details>
   <p>HTTP 404 · Page not found · <a href="/">Home</a></p>
 </footer>
+<div class="warp" aria-hidden="true"></div>
 
-<script src="/roads.js?v=2"></script>
+<script src="/roads.js?v=3"></script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const path = location.pathname;
   const show = p => { try { return decodeURI(p); } catch (e) { return p; } };
   const S = Roads.survey(path);
   const name = Roads.segments(path, 44).pop() || S.segs[S.segs.length - 1]; // map labels stay short, prose gets the long name
+  const W = 480, H = 300; // map viewBox
+  const loop = fn => { const f = t => { fn(t); requestAnimationFrame(f); }; requestAnimationFrame(f); };
 
+  // ---------- Words ----------
   $('path').textContent = show(path).length > 60 ? show(path).slice(0, 59) + '…' : show(path);
-  $('headline').textContent = `The road to “${name}” was never built.`;
+  $('headline').textContent = `“${name}”`;
+  document.querySelectorAll('[data-no]').forEach(e => { e.textContent = S.no; });
   document.title = `404 · The road to “${name}” · Office of Unmade Roads`;
-
-  // How long this summoned road has existed
+  const tape = ['ROAD NOT FOUND', 'HTTP 404', `THE ROAD TO “${name.toUpperCase()}” WAS NEVER BUILT`, `SURVEY Nº ${S.no}`,
+    'FOLLOW THE GREEN LINE HOME', 'DO NOT FEED THE FOG', 'KICK THE CONES'].join(' ✦ ') + ' ✦ ';
+  document.querySelectorAll('[data-tape]').forEach(e => { e.textContent = tape.repeat(4); });
   const born = Date.now();
-  setInterval(() => {
+  const tick = () => {
     const s = Math.floor((Date.now() - born) / 1000);
     $('age').textContent = s < 60 ? `${s} second${s === 1 ? '' : 's'}` : `${Math.floor(s / 60)} min ${s % 60} s`;
-  }, 1000);
+    $('clock').textContent = new Date().toLocaleTimeString([], { hour12: false });
+  };
+  tick(); setInterval(tick, 1000);
 
-  // Ways out
+  // ---------- Ways out ----------
   const g = Roads.guess(path);
-  if (g) { $('guess').href = g; $('guess').textContent = 'Did you mean ' + g + '?'; $('guess').hidden = false; }
+  if (g) { $('guess').href = g; $('guess-text').textContent = 'Did you mean ' + g + '?'; $('guess').hidden = false; }
   if (history.length > 1) { $('back').hidden = false; $('back').onclick = () => history.back(); }
 
-  // Local memory of lost roads (never leaves the browser)
+  // ---------- Local memory of lost roads (never leaves the browser) ----------
   let atlas = [];
   try { atlas = JSON.parse(localStorage.getItem('unmade-atlas')) || []; } catch (e) {}
   if (!Array.isArray(atlas)) atlas = [];
@@ -102,10 +164,210 @@
   for (const a of atlas) {
     const li = document.createElement('li');
     li.textContent = show(a.p) + ' · ' + a.n + (a.n > 1 ? ' visits' : ' visit');
-    $('atlas').appendChild(li);
+    $('atlas-list').appendChild(li);
   }
 
-  // Draw the map
+  // ---------- Sound (silent until asked) ----------
+  let ctx, master, on = false;
+  function tone(f, dur, type, vol, delay) {
+    if (!on || !ctx) return;
+    const o = ctx.createOscillator(), gn = ctx.createGain(), t = ctx.currentTime + (delay || 0);
+    o.type = type || 'sine'; o.frequency.value = f;
+    gn.gain.setValueAtTime(0.0001, t);
+    gn.gain.exponentialRampToValueAtTime(vol || 0.1, t + 0.03);
+    gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(gn).connect(master); o.start(t); o.stop(t + dur + 0.05);
+  }
+  const sfx = {
+    whisper: () => { tone(196, 1.4, 'sine', 0.05); tone(207.6, 1.4, 'sine', 0.05); },
+    stamp: () => { tone(60, 0.35, 'square', 0.12); tone(120, 0.2, 'triangle', 0.1); },
+    kick: () => { tone(180, 0.12, 'square', 0.07); tone(90, 0.2, 'sine', 0.12); },
+    build: () => [262, 330, 392, 523, 659].forEach((f, i) => tone(f, 0.5, 'triangle', 0.08, i * 0.12)),
+    crumble: () => [523, 415, 330, 262, 196].forEach((f, i) => tone(f, 0.6, 'sine', 0.06, i * 0.14)),
+    warp: () => [110, 220, 440, 880, 1760].forEach((f, i) => tone(f, 0.25, 'sawtooth', 0.04, i * 0.09)),
+  };
+  $('sound').onclick = () => {
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+      const buf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), data = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < data.length; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; data[i] = last * 3.5; }
+      const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
+      const wind = ctx.createGain(); wind.gain.value = 0.18;
+      src.connect(lp).connect(wind).connect(master); src.start();
+    }
+    on = !on;
+    master.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, 0.3);
+    $('sound').setAttribute('aria-pressed', on);
+    $('sound').textContent = on ? 'Sound: on' : 'Sound: off';
+    if (on) sfx.whisper();
+  };
+
+  // ---------- Effect: 3D flythrough + hyperspace down the address you typed, with kickable cones ----------
+  const drive = $('drive'), dc = drive.getContext('2d');
+  let DW = 0, DH = 0, DD = 1, wide = true, heroOn = true, start = 0, lastNow = 0, kicked = false;
+  const GAP = 40, BAR = (S.segs.length + 1) * GAP, STOP = BAR - 12, ROAD = 7, CAM = 2.4, NEAR = 1;
+  let T = reduce ? STOP : 0;
+  const pave = show(path).toUpperCase() + ' · ';
+  const star = z => {
+    const a = Math.random() * Math.PI * 2, r = 3 + Math.random() * 26;
+    return { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.7 - 3, z, c: Math.random() < 0.12 ? '255,92,97' : Math.random() < 0.25 ? '242,194,48' : '241,230,214' };
+  };
+  const stars = Array.from({ length: 260 }, () => star(2 + Math.random() * 140));
+  const cones = [0, 1, 2, 3].map(() => ({ x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, s: 40, rest: true }));
+  function sizeDrive() {
+    DD = Math.min(2, devicePixelRatio || 1);
+    DW = drive.clientWidth; DH = drive.clientHeight; wide = DW > 760;
+    drive.width = DW * DD; drive.height = DH * DD;
+    const s = Math.max(28, Math.min(50, DW * 0.035)), base = DW * (wide ? 0.72 : 0.6);
+    cones.forEach((c, i) => Object.assign(c, { s, x: base + (i - 1.5) * s * 1.45, y: DH - 10 - s * 0.5, vx: 0, vy: 0, a: 0, va: 0, rest: true }));
+  }
+  function drawCone(c) {
+    const s = c.s;
+    dc.save(); dc.translate(c.x, c.y); dc.rotate(c.a);
+    dc.fillStyle = '#1a1112'; dc.fillRect(-s * 0.55, s * 0.38, s * 1.1, s * 0.14);
+    dc.fillStyle = '#ff6a2b';
+    dc.beginPath(); dc.moveTo(-s * 0.4, s * 0.4); dc.lineTo(-s * 0.08, -s * 0.5); dc.lineTo(s * 0.08, -s * 0.5); dc.lineTo(s * 0.4, s * 0.4); dc.fill();
+    dc.fillStyle = '#f1e6d6';
+    dc.beginPath(); dc.moveTo(-s * 0.29, s * 0.08); dc.lineTo(-s * 0.2, -s * 0.18); dc.lineTo(s * 0.2, -s * 0.18); dc.lineTo(s * 0.29, s * 0.08); dc.fill();
+    dc.restore();
+  }
+  function driveFrame(now) {
+    if (!lastNow) lastNow = start = now;
+    const dt = Math.min(0.05, (now - lastNow) / 1000); lastNow = now;
+    const prevT = T;
+    if (!reduce) T = STOP * (1 - Math.pow(1 - Math.min(1, (now - start) / 5200), 4));
+    const speed = (T - prevT) / Math.max(dt, 0.001) + (reduce ? 0 : 1.2);
+    const f = DH * (wide ? 0.95 : 0.6), vx = DW * (wide ? 0.68 : 0.5), vy = DH * (wide ? 0.42 : 0.74); // phones: road sits below the text
+    const P = (x, y, z) => [vx + x / z * f, vy + y / z * f];
+    dc.setTransform(DD, 0, 0, DD, 0, 0);
+    const sky = dc.createLinearGradient(0, 0, 0, DH);
+    sky.addColorStop(0, '#0b0809'); sky.addColorStop(1, '#170e10');
+    dc.fillStyle = sky; dc.fillRect(0, 0, DW, DH);
+    const hg = dc.createRadialGradient(vx, vy, 0, vx, vy, DW * 0.55);
+    hg.addColorStop(0, 'rgba(255,92,97,.25)'); hg.addColorStop(1, 'rgba(255,92,97,0)');
+    dc.fillStyle = hg; dc.fillRect(0, 0, DW, DH);
+    // hyperspace streaks: long at warp speed, short when parked
+    const len = Math.min(16, Math.max(0.15, speed * 0.07));
+    for (const s of stars) {
+      if (!reduce) { s.z -= speed * dt; if (s.z < NEAR) Object.assign(s, star(140 + Math.random() * 20)); }
+      const [x1, y1] = P(s.x, s.y, s.z), [x2, y2] = P(s.x, s.y, s.z + len);
+      dc.strokeStyle = `rgba(${s.c},${(Math.min(1, 25 / s.z) * 0.8).toFixed(3)})`;
+      dc.lineWidth = Math.max(0.6, 13 / s.z);
+      dc.beginPath(); dc.moveTo(x1, y1); dc.lineTo(x2, y2); dc.stroke();
+    }
+    // the road, which stops at the barrier
+    const far = Math.max(NEAR + 0.1, BAR - T + 1.5);
+    const [lnx, lny] = P(-ROAD / 2, CAM, NEAR), [lfx, lfy] = P(-ROAD / 2, CAM, far), [rfx] = P(ROAD / 2, CAM, far), [rnx] = P(ROAD / 2, CAM, NEAR);
+    const rg = dc.createLinearGradient(0, lfy, 0, DH);
+    rg.addColorStop(0, '#1d1416'); rg.addColorStop(1, '#2c1f20');
+    dc.fillStyle = rg;
+    dc.beginPath(); dc.moveTo(lnx, lny); dc.lineTo(lfx, lfy); dc.lineTo(rfx, lfy); dc.lineTo(rnx, lny); dc.closePath(); dc.fill();
+    dc.strokeStyle = 'rgba(241,230,214,.35)'; dc.lineWidth = 2;
+    dc.beginPath(); dc.moveTo(lnx, lny); dc.lineTo(lfx, lfy); dc.moveTo(rnx, lny); dc.lineTo(rfx, lfy); dc.stroke();
+    // centre line paved with the typed address, far to near
+    dc.fillStyle = 'rgba(242,194,48,.9)'; dc.textAlign = 'center'; dc.textBaseline = 'middle';
+    for (let k = Math.floor((T + far) / 1.7); k >= Math.ceil((T + 3.4) / 1.7); k--) { // nearer letters are too big to read
+      const z = k * 1.7 - T, [x, y] = P(0, CAM, z), size = 1.1 / z * f;
+      if (size < 3) continue;
+      dc.save(); dc.translate(x, y); dc.scale(1, 0.32);
+      dc.font = `600 ${size.toFixed(1)}px 'IBM Plex Mono', monospace`;
+      dc.fillText(pave[k % pave.length], 0, 0); dc.restore();
+    }
+    // streetlamps passing by
+    for (let k = Math.ceil((T + NEAR) / 18); k * 18 - T < far; k++) {
+      const z = k * 18 - T;
+      for (const side of [-1, 1]) {
+        const [bx, by] = P(side * (ROAD / 2 + 1.4), CAM, z), [tx, ty] = P(side * (ROAD / 2 + 1.4), CAM - 4.2, z);
+        dc.strokeStyle = 'rgba(241,230,214,.35)'; dc.lineWidth = Math.max(0.5, 0.12 / z * f);
+        dc.beginPath(); dc.moveTo(bx, by); dc.lineTo(tx, ty); dc.stroke();
+        const r = Math.max(1, 0.35 / z * f) * 5, lg = dc.createRadialGradient(tx, ty, 0, tx, ty, r);
+        lg.addColorStop(0, 'rgba(255,214,140,.9)'); lg.addColorStop(1, 'rgba(255,214,140,0)');
+        dc.fillStyle = lg; dc.fillRect(tx - r, ty - r, r * 2, r * 2);
+      }
+    }
+    // a green road sign for each part of the address
+    for (let i = S.segs.length - 1; i >= 0; i--) {
+      const z = (i + 1) * GAP - T;
+      if (z < NEAR + 0.3 || z > far + 5) continue;
+      const sx = (i % 2 ? -1 : 1) * (ROAD / 2 + 2.6);
+      const [l, t] = P(sx - 2.2, CAM - 4.6, z), [r, b] = P(sx + 2.2, CAM - 3, z), [px, py] = P(sx, CAM, z);
+      dc.strokeStyle = '#777'; dc.lineWidth = Math.max(1, 0.15 / z * f);
+      dc.beginPath(); dc.moveTo(px, b); dc.lineTo(px, py); dc.stroke();
+      dc.fillStyle = '#1d6b3a'; dc.fillRect(l, t, r - l, b - t);
+      dc.strokeStyle = '#fff'; dc.lineWidth = Math.max(1, (b - t) * 0.06);
+      dc.strokeRect(l + (b - t) * 0.1, t + (b - t) * 0.1, r - l - (b - t) * 0.2, (b - t) * 0.8);
+      const label = S.segs[i].toUpperCase();
+      let fs = (b - t) * 0.42;
+      dc.font = `600 ${fs}px 'IBM Plex Mono', monospace`;
+      const mw = dc.measureText(label).width;
+      if (mw > (r - l) * 0.84) { fs *= (r - l) * 0.84 / mw; dc.font = `600 ${fs}px 'IBM Plex Mono', monospace`; }
+      dc.fillStyle = '#fff'; dc.fillText(label, (l + r) / 2, (t + b) / 2);
+    }
+    // the barrier where the road ends
+    const zb = BAR - T;
+    if (zb > NEAR) {
+      const [l, t] = P(-ROAD / 2 - 0.5, CAM - 1.6, zb), [r, b] = P(ROAD / 2 + 0.5, CAM - 0.8, zb);
+      for (const x of [-ROAD / 2, ROAD / 2]) {
+        const [ax, ay] = P(x, CAM - 1.8, zb), [, by] = P(x, CAM, zb);
+        dc.fillStyle = '#d9cfc2'; dc.fillRect(ax - (r - l) * 0.012, ay, (r - l) * 0.024, by - ay);
+      }
+      dc.save(); dc.beginPath(); dc.rect(l, t, r - l, b - t); dc.clip();
+      dc.fillStyle = '#f1e6d6'; dc.fillRect(l, t, r - l, b - t);
+      dc.fillStyle = '#e0262c';
+      const w = b - t;
+      for (let x = l - w * 2; x < r + w; x += w * 1.4) { dc.beginPath(); dc.moveTo(x, b); dc.lineTo(x + w * 0.7, b); dc.lineTo(x + w * 1.4, t); dc.lineTo(x + w * 0.7, t); dc.fill(); }
+      dc.restore();
+      const [sl, st] = P(-2.4, CAM - 4.3, zb), [sr, sb] = P(2.4, CAM - 2.1, zb);
+      dc.fillStyle = '#ff5c61'; dc.fillRect(sl, st, sr - sl, sb - st);
+      dc.fillStyle = '#12090c';
+      dc.font = `600 ${((sb - st) * 0.26).toFixed(1)}px 'IBM Plex Mono', monospace`; dc.fillText('ROAD CLOSED', (sl + sr) / 2, st + (sb - st) * 0.3);
+      dc.font = `${((sb - st) * 0.42).toFixed(1)}px 'IM Fell English', serif`; dc.fillText('404', (sl + sr) / 2, st + (sb - st) * 0.7);
+    }
+    // cones: click one and it flies (object click momentum)
+    for (const c of cones) {
+      if (!c.rest) {
+        c.vy += 2400 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.a += c.va * dt;
+        const floor = DH - 10 - c.s * 0.5;
+        if (c.x < c.s * 0.5) { c.x = c.s * 0.5; c.vx = Math.abs(c.vx) * 0.7; }
+        if (c.x > DW - c.s * 0.5) { c.x = DW - c.s * 0.5; c.vx = -Math.abs(c.vx) * 0.7; }
+        if (c.y < c.s * 0.5) { c.y = c.s * 0.5; c.vy = Math.abs(c.vy) * 0.5; }
+        if (c.y >= floor) {
+          c.y = floor; c.vy = Math.abs(c.vy) > 120 ? -c.vy * 0.42 : 0; c.vx *= 0.86; c.va *= 0.7;
+          if (!c.vy) {
+            c.a += (Math.round(c.a / (Math.PI * 2)) * Math.PI * 2 - c.a) * 0.15; // settle upright
+            if (Math.abs(c.vx) < 4 && Math.abs(c.va) < 0.05) c.rest = true;
+          }
+        }
+      }
+      drawCone(c);
+    }
+    if (!kicked && cones[0].s) {
+      dc.fillStyle = 'rgba(241,230,214,.7)'; dc.textAlign = 'center';
+      dc.font = `italic ${Math.round(cones[0].s * 0.38)}px 'IM Fell English', serif`;
+      dc.fillText('(kick us)', (cones[1].x + cones[2].x) / 2, cones[0].y - cones[0].s * 0.95);
+    }
+  }
+  function coneAt(e) {
+    const rc = drive.getBoundingClientRect(), px = e.clientX - rc.left, py = e.clientY - rc.top;
+    return [cones.find(c => Math.hypot(px - c.x, py - c.y) < c.s * 0.7), px];
+  }
+  drive.addEventListener('pointerdown', e => {
+    const [c, px] = coneAt(e);
+    if (!c || reduce) return;
+    kicked = true;
+    Object.assign(c, { rest: false, vx: (c.x - px) * 14 + (Math.random() - 0.5) * 600, vy: -900 - Math.random() * 600, va: (Math.random() - 0.5) * 22 });
+    sfx.kick();
+  });
+  drive.addEventListener('pointermove', e => { drive.style.cursor = coneAt(e)[0] ? 'pointer' : ''; });
+  new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; }).observe(drive);
+  new ResizeObserver(() => { sizeDrive(); if (reduce) driveFrame(performance.now()); }).observe(drive);
+  if (reduce) document.fonts.ready.then(() => driveFrame(performance.now()));
+  else loop(now => { if (heroOn) driveFrame(now); });
+
+  // ---------- The survey map ----------
   const NS = 'http://www.w3.org/2000/svg';
   const ink = $('ink');
   const el = (tag, attrs, text, parent) => {
@@ -114,20 +376,51 @@
     if (text) n.textContent = text;
     return (parent || ink).appendChild(n);
   };
+  const smooth = (pts, closed) => { // Catmull-Rom spline through the points
+    const n = pts.length, at = i => pts[closed ? (i + n) % n : Math.max(0, Math.min(n - 1, i))], q = v => v.toFixed(1);
+    let d = `M${q(pts[0][0])} ${q(pts[0][1])}`;
+    for (let i = 0; i < (closed ? n : n - 1); i++) {
+      const a = at(i - 1), b = at(i), c = at(i + 1), e = at(i + 2);
+      d += ` C${q(b[0] + (c[0] - a[0]) / 6)} ${q(b[1] + (c[1] - a[1]) / 6)} ${q(c[0] - (e[0] - b[0]) / 6)} ${q(c[1] - (e[1] - b[1]) / 6)} ${q(c[0])} ${q(c[1])}`;
+    }
+    return closed ? d + 'Z' : d;
+  };
   const p = S.pts, [fx, fy] = p[0], end = p[p.length - 1];
+  el('rect', { x: 4, y: 4, width: W - 8, height: H - 8, class: 'frame' });
+  el('rect', { x: 8, y: 8, width: W - 16, height: H - 16, class: 'frame thin' });
+  for (let x = 20; x < W - 8; x += 20) { el('line', { x1: x, y1: 4, x2: x, y2: 8, class: 'tick' }); el('line', { x1: x, y1: H - 8, x2: x, y2: H - 4, class: 'tick' }); }
+  for (let y = 20; y < H - 8; y += 20) { el('line', { x1: 4, y1: y, x2: 8, y2: y, class: 'tick' }); el('line', { x1: W - 8, y1: y, x2: W - 4, y2: y, class: 'tick' }); }
+  for (const h of S.hills) {
+    for (let k = 1; k <= 4; k++) {
+      el('path', { class: 'contour', d: smooth(h.w.map((w, j) => {
+        const a = j / h.w.length * Math.PI * 2, rr = h.s * k * 0.38 * w;
+        return [h.x + Math.cos(a) * rr * 1.3, h.y + Math.sin(a) * rr];
+      }), true) });
+    }
+    el('text', { x: h.x, y: h.y + 3, class: 'spot', 'text-anchor': 'middle' }, '▲404');
+  }
+  el('path', { d: smooth(S.river.xs.map((x, i) => [x, -10 + i * 64])), id: 'river', class: 'river' });
+  el('textPath', { href: '#river', startOffset: '62%' }, S.river.name, el('text', { class: 'river-name', dy: -6 }));
+  for (const wood of S.woods) for (const [x, y] of wood) el('path', { d: `M${x.toFixed(1)} ${y.toFixed(1)}l2.6 -6.5l2.6 6.5z`, class: 'tree' });
   for (const gh of S.ghosts) el('text', { x: gh.x, y: gh.y, class: 'ghost' }, gh.text);
-  const hy = fy < 140 ? 266 : 16;
-  el('path', { d: `M${fx} ${fy} C${fx - 6} ${(fy + hy) / 2} 24 ${(fy + hy) / 2} 6 ${hy}`, class: 'home' });
-  el('text', { x: 14, y: hy < 140 ? hy + 16 : hy - 8, class: 'homelabel' }, 'THE ROAD HOME');
+  const hy = fy < 150 ? H - 22 : 22;
+  el('path', { d: `M${fx} ${fy} C${fx - 6} ${(fy + hy) / 2} 26 ${(fy + hy) / 2} 12 ${hy}`, class: 'home' });
+  el('text', { x: 18, y: hy < 150 ? hy + 16 : hy - 8, class: 'homelabel' }, 'THE ROAD HOME');
   let d = `M${fx} ${fy}`;
   for (let i = 1; i < p.length; i++) {
     const [x0, y0] = p[i - 1], [x1, y1] = p[i], mx = (x0 + x1) / 2;
     d += ` C${mx} ${y0} ${mx} ${y1} ${x1} ${y1}`;
   }
   el('path', { d, id: 'road-path', class: 'roadbed' });
+  el('path', { d, class: 'tarmac', pathLength: 1 });
   // The road is paved with the address the visitor typed.
   const unit = show(path) + ' · ';
   el('textPath', { href: '#road-path' }, unit.repeat(Math.ceil(240 / unit.length)), el('text', { class: 'paving', dy: 2.5 }));
+  const bed = $('road-path'), bedLen = bed.getTotalLength();
+  for (let i = 1; i < 9; i++) {
+    const q = bed.getPointAtLength(bedLen * i / 9);
+    el('circle', { cx: q.x.toFixed(1), cy: (q.y - 9).toFixed(1), r: 2.2, class: 'lamp', style: `transition-delay:${i * 90}ms` });
+  }
   S.segs.forEach((s, i) => {
     const [x0, y0] = p[i], [x1, y1] = p[i + 1];
     el('text', { x: (x0 + x1) / 2, y: (y0 + y1) / 2 + (i % 2 ? 18 : -10), class: 'street', 'text-anchor': 'middle' }, s);
@@ -137,26 +430,119 @@
   el('text', { x: end[0], y: end[1] + 6, class: 'endx', 'text-anchor': 'middle' }, '✕');
   el('text', { x: end[0] - 4, y: end[1] + (end[1] > 200 ? -16 : 26), class: 'stamp', 'text-anchor': 'end', transform: `rotate(-6 ${end[0]} ${end[1]})` }, 'NEVER BUILT');
   el('text', { x: end[0] - 4, y: end[1] + (end[1] > 200 ? -32 : 42), class: 'ribbon', 'text-anchor': 'end' }, 'OPENED TODAY · POP. 1 (YOU)');
+  // map furniture in the right-hand margin
+  const rose = el('g', { transform: 'translate(430 56)', class: 'rose' });
+  el('circle', { r: 21, class: 'rose-ring' }, '', rose);
+  el('path', { d: 'M0 -30L6 -6L30 0L6 6L0 30L-6 6L-30 0L-6 -6Z' }, '', rose);
+  el('path', { d: 'M0 -30L6 -6L0 0ZM30 0L6 6L0 0ZM0 30L-6 6L0 0ZM-30 0L-6 -6L0 0Z', class: 'rose-dark' }, '', rose);
+  el('text', { y: -34, 'text-anchor': 'middle', class: 'rose-n' }, 'N', rose);
+  const ct = el('g', { transform: 'translate(386 196)' });
+  el('rect', { width: 86, height: 88, class: 'ct-box' }, '', ct);
+  el('rect', { x: 3, y: 3, width: 80, height: 82, class: 'ct-box thin' }, '', ct);
+  [['SURVEY OF AN', 15, 'ct-sc'], ['UNMADE ROAD', 25, 'ct-sc'], [`“${S.segs[S.segs.length - 1]}”`, 41, 'ct-name'],
+    [`${S.year} · ${S.name}`, 54, 'ct-small'], ['NEVER BUILT', 66, 'ct-red'], ['1 in. = 404 ft', 78, 'ct-small']]
+    .forEach(([t, y, c]) => el('text', { x: 43, y, class: c, 'text-anchor': 'middle' }, t, ct));
+  for (let i = 0; i < 4; i++) el('rect', { x: 200 + i * 25, y: 284, width: 25, height: 3, class: i % 2 ? 'scale-b' : 'scale-a' });
+  el('text', { x: 200, y: 281, class: 'ct-small' }, '0');
+  el('text', { x: 300, y: 281, class: 'ct-small', 'text-anchor': 'end' }, '404 ft');
 
-  // The road talks as the lantern passes each stretch of it
-  function whisper(t) {
-    const w = $('whisper');
-    w.textContent = t;
-    w.classList.remove('in'); void w.offsetWidth; w.classList.add('in');
+  // ---------- The road talks ----------
+  let typing;
+  function whisper(t, quiet) {
+    $('whisper').textContent = t;
+    const c = $('caption');
+    clearInterval(typing);
+    if (reduce) c.textContent = t;
+    else {
+      let i = 0; c.textContent = '';
+      typing = setInterval(() => { c.textContent = t.slice(0, ++i); if (i >= t.length) clearInterval(typing); }, 18);
+    }
+    if (!quiet) sfx.whisper();
   }
   const marks = S.segs.map((s, i) => [(p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2, S.whispers[i]]);
-  marks.push([6, hy, 'That green one is real. It goes home. I am a little jealous of it.']);
+  marks.push([12, hy, 'That green one is real. It goes home. I am a little jealous of it.']);
   const heard = new Set();
 
-  // The lantern
-  const svg = document.querySelector('#map svg');
-  let lx = 0, ly = 0, found = false;
+  // ---------- Field instrument: compass that points home, warmer/colder meter ----------
+  for (let i = 0; i < 36; i++) {
+    const a = i * Math.PI / 18, r1 = i % 9 ? 41 : 35;
+    el('line', { x1: (Math.sin(a) * r1).toFixed(2), y1: (-Math.cos(a) * r1).toFixed(2), x2: (Math.sin(a) * 45).toFixed(2), y2: (-Math.cos(a) * 45).toFixed(2), class: 'dial-tick' }, '', $('dial-ticks'));
+  }
+  const bars = Array.from({ length: 12 }, () => $('meter').appendChild(document.createElement('i')));
+  let needle = 0, needleTo = 0;
+  function instrument() {
+    const dist = Math.hypot(lx - end[0], ly - end[1]), near = Math.max(0, 1 - dist / 420);
+    bars.forEach((b, i) => b.classList.toggle('on', i < Math.round(near * bars.length)));
+    $('warmth').textContent = dist < 34 ? 'You are here' : near > 0.8 ? 'Hot' : near > 0.6 ? 'Warm' : near > 0.35 ? 'Cool' : 'Cold';
+    $('dist').textContent = Math.round(dist * 4.04) + ' ft';
+    $('lat').textContent = (40.4 + (150 - ly) / 500).toFixed(4) + '° N';
+    $('lon').textContent = (4.04 + (lx - 240) / 500).toFixed(4) + '° W';
+    $('heard').textContent = heard.size + ' / ' + marks.length;
+    needleTo = Math.atan2(hy - ly, 12 - lx) * 180 / Math.PI + 90;
+    if (reduce) $('needle').setAttribute('transform', `rotate(${needleTo.toFixed(1)})`);
+  }
+  if (!reduce) loop(t => {
+    needle += (((needleTo - needle) % 360 + 540) % 360 - 180) * 0.12; // shortest way round
+    $('needle').setAttribute('transform', `rotate(${(needle + Math.sin(t / 260) * 1.5).toFixed(2)})`);
+  });
+
+  // ---------- Effect: liquid lantern reveal through drifting smoke ----------
+  const map = $('map'), svg = map.querySelector('svg'), fog = $('fog'), fc = fog.getContext('2d');
+  let FW = 0, FH = 0, FD = 1, lx = 0, ly = 0, found = false;
+  const trail = [];
+  const smoke = document.createElement('canvas');
+  smoke.width = 640; smoke.height = 400;
+  (() => {
+    const c = smoke.getContext('2d'), rnd = Roads.rng(S.no);
+    c.fillStyle = '#0c0909'; c.fillRect(0, 0, 640, 400);
+    for (let i = 0; i < 90; i++) {
+      const x = rnd() * 640, y = rnd() * 400, r = 30 + rnd() * 110, gr = c.createRadialGradient(x, y, 0, x, y, r), a = (0.03 + rnd() * 0.07).toFixed(3);
+      gr.addColorStop(0, `rgba(205,190,175,${a})`); gr.addColorStop(1, 'rgba(205,190,175,0)');
+      c.fillStyle = gr; c.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+  })();
+  function blob(x, y, r, a, t) {
+    if (r <= 1) return;
+    const gr = fc.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, `rgba(0,0,0,${a})`); gr.addColorStop(0.55, `rgba(0,0,0,${a})`); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    fc.fillStyle = gr;
+    fc.beginPath();
+    for (let i = 0; i <= 48; i++) { // wobbly, liquid edge
+      const th = i / 48 * Math.PI * 2, rr = r * (1 + 0.07 * Math.sin(3 * th + t * 2.1) + 0.05 * Math.sin(5 * th - t * 1.7));
+      fc[i ? 'lineTo' : 'moveTo'](x + Math.cos(th) * rr, y + Math.sin(th) * rr);
+    }
+    fc.fill();
+  }
+  function drawFog(now) {
+    const k = FW / W, t = now / 1000, R = 58 * k;
+    fc.setTransform(FD, 0, 0, FD, 0, 0);
+    fc.globalCompositeOperation = 'source-over';
+    fc.drawImage(smoke, Math.sin(t * 0.07) * FW * 0.12 - FW * 0.15, Math.cos(t * 0.05) * FH * 0.12 - FH * 0.15, FW * 1.3, FH * 1.3);
+    fc.globalCompositeOperation = 'destination-out';
+    while (trail.length && now - trail[0].t > 1400) trail.shift();
+    if (!reduce) for (const q of trail) blob(q.x * k, q.y * k, R * Math.pow(1 - (now - q.t) / 1400, 0.7), 0.55, t + q.t);
+    blob(lx * k, ly * k, R * (1 + 0.04 * Math.sin(t * 3)), 1, t);
+    fc.globalCompositeOperation = 'source-over';
+    const gl = fc.createRadialGradient(lx * k, ly * k, 0, lx * k, ly * k, R * 1.4);
+    gl.addColorStop(0, 'rgba(255,197,107,.16)'); gl.addColorStop(1, 'rgba(255,197,107,0)');
+    fc.fillStyle = gl; fc.fillRect(0, 0, FW, FH);
+  }
+  new ResizeObserver(() => {
+    FD = Math.min(2, devicePixelRatio || 1); FW = map.clientWidth; FH = map.clientHeight;
+    fog.width = FW * FD; fog.height = FH * FD;
+    if (reduce && !found) drawFog(performance.now());
+  }).observe(map);
+  if (!reduce) loop(now => { if (!found && FW) drawFog(now); });
+
   function moveTo(x, y) {
-    lx = Math.max(0, Math.min(400, x)); ly = Math.max(0, Math.min(280, y));
-    for (const c of [$('hole'), $('glow')]) { c.setAttribute('cx', lx); c.setAttribute('cy', ly); }
+    lx = Math.max(0, Math.min(W, x)); ly = Math.max(0, Math.min(H, y));
+    const last = trail[trail.length - 1];
+    if (!last || Math.hypot(last.x - lx, last.y - ly) > 4) trail.push({ x: lx, y: ly, t: performance.now() });
+    if (reduce && !found && FW) drawFog(performance.now());
     marks.forEach(([mx, my, t], i) => {
       if (!heard.has(i) && Math.hypot(lx - mx, ly - my) < 32) { heard.add(i); whisper(t); }
     });
+    instrument();
     if (!found && Math.hypot(lx - end[0], ly - end[1]) < 34) reveal();
   }
   function fromEvent(e) {
@@ -166,7 +552,7 @@
   }
   svg.addEventListener('pointerdown', fromEvent);
   svg.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || e.buttons) fromEvent(e); });
-  $('map').addEventListener('keydown', e => {
+  map.addEventListener('keydown', e => {
     const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (!k) return;
     e.preventDefault();
@@ -175,11 +561,15 @@
   });
   moveTo(fx + 20, fy);
 
+  // ---------- Reaching the end: genie the fog into the lamp, flip the sealed card ----------
   function reveal() {
     found = true;
-    $('map').classList.add('found');
+    const k = FW / W;
+    fog.style.transformOrigin = `${(lx * k).toFixed(1)}px ${(ly * k).toFixed(1)}px`;
+    map.classList.add('found');
     $('lamps').disabled = true;
-    whisper('That’s all of me. Thank you for walking me. The green road is real: take it home whenever you like.');
+    whisper('That’s all of me. The fog went back into the lamp. Thank you for walking me. The green road is real: take it home whenever you like.', true);
+    sfx.stamp();
     const n = $('note');
     n.textContent = '';
     const add = (tag, text, parent) => {
@@ -187,43 +577,75 @@
       if (text) e.textContent = text;
       return (parent || n).appendChild(e);
     };
-    add('h3', 'Survey No. ' + S.no);
+    add('div', 'Never built').className = 'stamp-big';
+    add('h3', 'Survey Nº ' + S.no);
     add('p', `The road to “${name}” was surveyed in ${S.year} by ${S.name}, and never built: ${S.reason}.`);
-    add('p', 'Please do not wait here. The old road home still runs from the fork: follow the green line, or take the “Take the road home” link above.');
+    add('p', 'Please do not wait here. The old road home still runs from the fork: follow the green line, or take the “Take the road home” sign at the top of the page.');
     if (entry.n === 2) add('p', 'P.S. You again. The fog keeps a record of footsteps.');
     else if (entry.n > 2) add('p', `P.S. That is ${entry.n} visits now. We may have to name this road after you.`);
     if (atlas.length >= 3) add('p', `Office notice: you have been lost on ${atlas.length} different roads. That is enough to be hired. Welcome aboard, Assistant Night Cartographer.`);
     add('p', '— the night cartographer').className = 'sig';
-
     add('h4', 'Visitor log for this road');
     const log = add('ul');
     for (const line of S.log) add('li', line, log);
     add('li', `${new Date().getFullYear()} · you: “Walked all of it. Found the note.”`, log);
-
-    add('h4', 'Other roads that were never built');
-    const signs = add('ul');
-    for (const s of S.signs) add('a', s, add('li', '', signs)).href = s;
-
+    const more = add('p', 'More wrong turns are filed in ');
+    add('a', 'the atlas below', more).href = '#atlas';
+    more.append('.');
     const ps = add('p', 'Psst. Roads like to hear their own names. ');
     const b = add('button', `Say “${S.key}”`, ps);
-    b.type = 'button'; b.className = 'btn small'; b.onclick = build;
+    b.type = 'button'; b.className = 'btn btn-ink'; b.onclick = build;
     add('span', ' Or just type it on your keyboard, anywhere on this page.', ps);
+    setTimeout(() => $('card').classList.add('flipped'), reduce ? 0 : 650);
   }
   $('lamps').onclick = () => moveTo(end[0], end[1]);
 
-  // Say the road's name and it tries, briefly, to exist.
+  // ---------- Secret: say the road's name, it builds itself, then disintegrates ----------
   let building = false;
   function build() {
     if (building) return;
     building = true;
     if (!found) reveal();
-    $('map').classList.add('built');
-    whisper('You said my name. Look: I exist! I have tarmac! I have a population (you)!');
+    map.classList.add('built');
+    sfx.build();
+    whisper('You said my name. Look: I exist! I have tarmac! I have streetlights! I have a population (you)!', true);
     setTimeout(() => {
-      $('map').classList.remove('built');
-      whisper('…no. Roads cannot be built from inside a 404. But nobody has said my name in a very long time. Thank you. Home is the green one.');
-      building = false;
-    }, 5000);
+      sfx.crumble();
+      crumble();
+      map.classList.remove('built');
+      whisper('…no. Roads cannot be built from inside a 404. I am dust again. But nobody has said my name in a very long time. Thank you. Home is the green one.', true);
+      setTimeout(() => { building = false; }, 2600);
+    }, 5200);
+  }
+  function crumble() {
+    if (reduce) return;
+    const dust = $('dust'), c = dust.getContext('2d'), k = FW / W;
+    dust.width = FW * FD; dust.height = FH * FD; c.setTransform(FD, 0, 0, FD, 0, 0);
+    const bits = Array.from({ length: 700 }, () => {
+      const s = Math.random() * bedLen, q = bed.getPointAtLength(s);
+      return {
+        x: q.x * k + (Math.random() - 0.5) * 12 * k, y: q.y * k + (Math.random() - 0.5) * 12 * k,
+        vx: (30 + Math.random() * 90) * k, vy: (-20 - Math.random() * 70) * k, d: s / bedLen * 900, r: (0.8 + Math.random() * 1.6) * k,
+        c: Math.random() < 0.55 ? '#2e2826' : Math.random() < 0.6 ? '#ffe08a' : '#8a6a45',
+      };
+    });
+    const t0 = performance.now();
+    (function step(now) {
+      const t = now - t0;
+      c.clearRect(0, 0, FW, FH);
+      let alive = 0;
+      for (const bit of bits) {
+        const age = (t - bit.d) / 1600;
+        if (age > 1) continue;
+        alive++;
+        const e = Math.max(0, age) * 1.6;
+        c.globalAlpha = 1 - Math.max(0, age);
+        c.fillStyle = bit.c;
+        c.fillRect(bit.x + bit.vx * e + Math.sin(e * 6 + bit.d) * 3, bit.y + bit.vy * e - 20 * e * e, bit.r, bit.r);
+      }
+      c.globalAlpha = 1;
+      if (alive) requestAnimationFrame(step); else c.clearRect(0, 0, FW, FH);
+    })(t0);
   }
   let typed = '';
   document.addEventListener('keydown', e => {
@@ -232,32 +654,76 @@
     if (typed === S.key) { typed = ''; build(); }
   });
 
-  // The road notices when you look away.
+  // ---------- Effect: cylinder carousel of other unmade roads, with a hyperspace jump ----------
+  const ring = $('ring'), stage = $('stage'), step = 360 / S.atlas.length;
+  ring.style.setProperty('--step', step + 'deg');
+  let spin = 0, spinTo = 0, vel = 0, dragging = false, lastX = 0, moved = 0, idle = 0;
+  function warp(href) {
+    document.body.classList.add('warping');
+    sfx.warp();
+    setTimeout(() => { location.href = href; }, 650);
+  }
+  addEventListener('pageshow', () => document.body.classList.remove('warping'));
+  S.atlas.forEach((road, i) => {
+    const R = Roads.survey(road), li = document.createElement('li'), a = document.createElement('a');
+    li.className = 'ring-card'; li.style.setProperty('--i', i);
+    a.href = road;
+    a.draggable = false; // a native link drag would swallow the spin gesture
+    const mini = R.pts.map(([x, y], j) => (j ? 'L' : 'M') + (x / 4).toFixed(1) + ' ' + (y / 4).toFixed(1)).join(' ');
+    const [ex, ey] = R.pts[R.pts.length - 1];
+    a.innerHTML = `<span class="rc-no">Survey Nº ${R.no}</span><svg viewBox="0 0 120 75" aria-hidden="true"><path d="${mini}"/><text x="${(ex / 4).toFixed(1)}" y="${(ey / 4 + 3).toFixed(1)}">✕</text></svg><span class="rc-name"></span><span class="rc-meta">${R.year} · never built</span><span class="rc-go">Walk this road →</span>`;
+    a.querySelector('.rc-name').textContent = Roads.segments(road, 60).join(' ');
+    a.addEventListener('focus', () => {
+      const want = -i * step;
+      spinTo = want + Math.round((spinTo - want) / 360) * 360; vel = 0; idle = performance.now() + 4000;
+    });
+    a.addEventListener('click', e => {
+      if (reduce || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); warp(a.href);
+    });
+    li.appendChild(a); ring.appendChild(li);
+  });
+  stage.addEventListener('pointerdown', e => { dragging = true; moved = 0; lastX = e.clientX; vel = 0; });
+  addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    lastX = e.clientX; moved += Math.abs(dx); spinTo += dx * 0.35; vel = dx * 0.35;
+  });
+  const release = () => { if (dragging) { dragging = false; idle = performance.now(); } };
+  addEventListener('pointerup', release);
+  addEventListener('pointercancel', release);
+  stage.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+  const nudge = dir => { spinTo = Math.round(spinTo / step) * step + dir * step; vel = 0; idle = performance.now() + 3000; };
+  $('prev').onclick = () => nudge(1);
+  $('next').onclick = () => nudge(-1);
+  loop(now => {
+    if (!dragging) {
+      spinTo += vel; vel *= 0.94;
+      if (!reduce && Math.abs(vel) < 0.02 && now - idle > 2500) spinTo -= 0.06; // slow idle spin
+    }
+    spin = reduce ? spinTo : spin + (spinTo - spin) * 0.12;
+    ring.style.setProperty('--spin', spin.toFixed(2) + 'deg');
+  });
+
+  // ---------- Effect: clip-path reveals as sections scroll in ----------
+  // Observe the unclipped parent: Chrome counts a target's own clip-path, so a fully clipped element never "intersects".
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    e.target.querySelectorAll(':scope > .reveal, :scope > .reveal-circle').forEach(n => {
+      n.classList.add('in');
+      setTimeout(() => n.classList.add('done'), 1500); // drop the clip so focus rings are not cut off
+    });
+  }), { threshold: 0.1 });
+  new Set([...document.querySelectorAll('.reveal, .reveal-circle')].map(n => n.parentElement)).forEach(n => io.observe(n));
+
+  // ---------- The road notices when you look away ----------
   const title = document.title;
   let left = false;
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { left = true; document.title = '…the road is still waiting for you'; }
     else { document.title = title; if (left) whisper('You came back. Roads are very patient.'); }
   });
-
-  // Wind in the map room. Silent until asked.
-  let ctx, gain, on = false;
-  $('sound').onclick = () => {
-    if (!ctx) {
-      ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const buf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), data = buf.getChannelData(0);
-      let last = 0;
-      for (let i = 0; i < data.length; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; data[i] = last * 3.5; }
-      const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
-      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420;
-      gain = ctx.createGain(); gain.gain.value = 0;
-      src.connect(lp).connect(gain).connect(ctx.destination); src.start();
-    }
-    on = !on;
-    gain.gain.setTargetAtTime(on ? 0.18 : 0, ctx.currentTime, 0.4);
-    $('sound').setAttribute('aria-pressed', on);
-    $('sound').textContent = on ? 'Sound: on (wind)' : 'Sound: off';
-  };
 })();
 </script>
 </body>

@@ -41,6 +41,7 @@
     '2003 · a cat: (sat in the middle of the road for eleven hours)',
     '2014 · a web crawler: “GET / … hello? … hello?”',
   ];
+  const RIVERS = ['the Seldom', 'R. Forgetting', 'Lethe Brook', 'the Unsent', 'R. Nevermore', 'Little Elsewhere'];
   // Real pages on this site. Keep in sync with the HTML files.
   const ROUTES = ['/built/', '/about/'];
 
@@ -121,7 +122,15 @@
       // The secret: type the road's name (letters and digits only) and it tries to exist.
       key: segs[last].toLowerCase().replace(/[^\p{L}\p{N}]/gu, '') || 'road',
       log: shuffle(LOG).slice(0, 2).sort(),
-      signs: shuffle(PLACES.filter(p => p !== pathname)).slice(0, 3),
+      // Cards for the atlas carousel: other unmade roads, each one a real 404.
+      atlas: shuffle(PLACES.filter(p => p !== pathname)).slice(0, 8),
+      // Terrain for the map: contour hills, a river and two woods.
+      hills: [0, 1, 2].map(() => ({ x: 70 + r() * 260, y: 60 + r() * 170, s: 18 + r() * 22, w: Array.from({ length: 8 }, () => 0.75 + r() * 0.5) })),
+      river: { name: pick(RIVERS), xs: Array.from({ length: 6 }, () => 150 + r() * 190) },
+      woods: [0, 1].map(() => {
+        const cx = 60 + r() * 280, cy = 60 + r() * 180;
+        return Array.from({ length: 10 }, () => [cx + (r() - 0.5) * 44, cy + (r() - 0.5) * 26]);
+      }),
     };
   }
 

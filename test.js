@@ -14,9 +14,12 @@ const s = R.survey('/old/mill/lane/after-dark');
 assert.strictEqual(s.whispers.length, s.segs.length, 'one whisper per stretch of road');
 assert.strictEqual(s.key, 'afterdark');
 assert.strictEqual(R.survey('/!!!').key, 'road', 'nameless roads still have a secret word');
-assert.strictEqual(new Set(s.signs).size, 3);
-assert.ok(!R.survey('/a-ferry-to-thursday').signs.includes('/a-ferry-to-thursday'), 'signposts never point back at this road');
-assert.ok(s.signs.every(p => p.startsWith('/') && R.guess(p) === null), 'labyrinth roads are not real pages');
+assert.strictEqual(new Set(s.atlas).size, 8);
+assert.ok(!R.survey('/a-ferry-to-thursday').atlas.includes('/a-ferry-to-thursday'), 'the atlas never points back at this road');
+assert.ok(s.atlas.every(p => p.startsWith('/') && R.guess(p) === null), 'atlas roads are not real pages');
+assert.strictEqual(s.hills.length, 3);
+assert.ok(s.river.xs.length === 6 && s.river.xs.every(x => x >= 150 && x <= 340), 'river stays left of the map margin');
+assert.ok(s.woods.flat().every(([x, y]) => x > 0 && x < 380 && y > 0 && y < 300), 'woods stay on the map');
 
 assert.strictEqual(R.guess('/abut'), '/about/');
 assert.strictEqual(R.guess('/blog/buit'), '/built/');
